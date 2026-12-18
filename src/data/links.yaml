@@ -1,0 +1,11 @@
+# Placeholder content from the design mockups. Replace with your own profiles.
+- id: github
+  label: GitHub
+  handle: "@ramdev"
+  url: https://github.com/ramdev
+  order: 1
+- id: x
+  label: X
+  handle: "@ram_builds"
+  url: https://x.com/ram_builds
+  order: 2

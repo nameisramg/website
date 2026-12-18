@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  /** False hides the whole section, e.g. when its list is empty. */
+  show: boolean;
+}
+
+const { id, title, show } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+{show && (
+  <section
+    aria-labelledby={headingId}
+    class="flex flex-col gap-gutter-sm md:gap-gutter-md"
+  >
+    <h2 id={headingId} class="font-display text-headline-md text-on-surface">
+      {title}
+    </h2>
+    <ul class="flex flex-col md:gap-gutter-xs">
+      <slot />
+    </ul>
+  </section>
+)}

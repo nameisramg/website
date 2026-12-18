@@ -20,7 +20,12 @@ const { title, description } = Astro.props;
     <script is:inline>
       // Apply the saved or system theme before paint to avoid a flash.
       (() => {
-        const saved = localStorage.getItem("theme");
+        let saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {
+          // Storage blocked: fall back to the system setting.
+        }
         const dark = saved
           ? saved === "dark"
           : matchMedia("(prefers-color-scheme: dark)").matches;

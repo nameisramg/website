@@ -1,0 +1,33 @@
+---
+import { rowItem, rowLink, rowSurface, rowTitleHover } from "../lib/rows";
+
+interface Props {
+  label: string;
+  handle: string;
+  url: string;
+}
+
+const { label, handle, url } = Astro.props;
+---
+
+<li class={rowItem}>
+  <a
+    href={url}
+    rel="me"
+    class:list={[
+      rowSurface,
+      rowLink,
+      "flex items-baseline justify-between gap-gutter-md",
+    ]}
+  >
+    <span
+      class:list={[
+        "text-body-md text-on-surface md:text-body-lg",
+        rowTitleHover,
+      ]}
+    >
+      {label}
+    </span>
+    <span class="font-mono text-mono-sm text-on-surface-variant">{handle}</span>
+  </a>
+</li>

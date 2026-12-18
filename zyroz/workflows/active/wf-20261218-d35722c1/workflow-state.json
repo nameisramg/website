@@ -1,0 +1,50 @@
+{
+  "id": "wf-20261218-d35722c1",
+  "type": "feature",
+  "title": "Content model and home page",
+  "description": "Add Astro content collections (projects, posts) and YAML data (site, work, links) seeded with the mockups' placeholder content, then build the home page from design-reference/ram_portfolio_* with Work, Software, Writing and Elsewhere sections, a header with the theme toggle and an email copy button. It must match the mockups in light and dark on desktop and mobile.",
+  "status": "in_progress",
+  "current_step_index": 8,
+  "created_at": "2026-12-18T15:20:38.933535+00:00",
+  "updated_at": "2026-12-18T15:36:54.973702+00:00",
+  "developer_name": "Unknown Developer",
+  "developer_email": "unknown@example.com",
+  "jira_issue": null,
+  "metadata": {
+    "git": {
+      "base_branch": "main",
+      "first_commit": false
+    },
+    "approvals": [
+      {
+        "step": "requirements",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T15:22:53.593913+00:00"
+      },
+      {
+        "step": "design",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T15:23:41.621158+00:00"
+      },
+      {
+        "step": "verification",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T15:35:53.447436+00:00"
+      },
+      {
+        "step": "code_review",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T15:36:54.973695+00:00"
+      }
+    ]
+  },
+  "owner_name": "Unknown Developer",
+  "owner_email": "unknown@example.com",
+  "branch": "chore/bootstrap-site",
+  "handovers": [],
+  "current_step_id": "ship"
+}

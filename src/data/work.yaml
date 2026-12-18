@@ -1,0 +1,30 @@
+# Placeholder content from the design mockups. Replace with your own work history.
+- id: stripe
+  company: Stripe
+  role: Staff Software Engineer, Ledger Core
+  start: 2024
+  order: 1
+- id: linear
+  company: Linear
+  role: Senior Systems Engineer, Sync Engine
+  start: 2022
+  end: 2024
+  order: 2
+- id: planetscale
+  company: PlanetScale
+  role: Database Runtime Engineer
+  start: 2020
+  end: 2022
+  order: 3
+- id: hashicorp
+  company: HashiCorp
+  role: Software Engineer, Nomad Scheduler
+  start: 2018
+  end: 2020
+  order: 4
+- id: kestrel
+  company: Kestrel
+  role: Co-founder, Distributed Tracing (Acquired)
+  start: 2017
+  end: 2018
+  order: 5

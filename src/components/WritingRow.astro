@@ -1,0 +1,38 @@
+---
+import { formatMonthYear, isoDate } from "../lib/format";
+import { rowItem, rowLink, rowSurface, rowTitleHover } from "../lib/rows";
+
+interface Props {
+  href: string;
+  title: string;
+  date: Date;
+}
+
+const { href, title, date } = Astro.props;
+---
+
+<li class={rowItem}>
+  <a
+    href={href}
+    class:list={[
+      rowSurface,
+      rowLink,
+      "flex items-center justify-between gap-gutter-md",
+    ]}
+  >
+    <span
+      class:list={[
+        "text-body-md text-on-surface md:text-body-lg",
+        rowTitleHover,
+      ]}
+    >
+      {title}
+    </span>
+    <time
+      datetime={isoDate(date)}
+      class="shrink-0 font-mono text-mono-sm text-on-surface-variant tabular-nums"
+    >
+      {formatMonthYear(date)}
+    </time>
+  </a>
+</li>
