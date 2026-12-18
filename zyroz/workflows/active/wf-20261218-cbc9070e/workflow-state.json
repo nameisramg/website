@@ -1,0 +1,61 @@
+{
+  "id": "wf-20261218-cbc9070e",
+  "type": "feature",
+  "title": "Blog post page",
+  "description": "One page per post at /writing/<slug>, written in Markdown/MDX. There's no mockup, so it is designed to match the Editorial Index system and the project page.",
+  "status": "in_progress",
+  "current_step_index": 8,
+  "created_at": "2026-12-18T16:00:10.834393+00:00",
+  "updated_at": "2026-12-18T16:22:26.366547+00:00",
+  "developer_name": "Unknown Developer",
+  "developer_email": "unknown@example.com",
+  "jira_issue": null,
+  "metadata": {
+    "git": {
+      "base_branch": "main",
+      "first_commit": false
+    },
+    "approvals": [
+      {
+        "step": "requirements",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T16:03:13.774383+00:00"
+      },
+      {
+        "step": "design",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T16:03:56.162986+00:00"
+      },
+      {
+        "step": "verification",
+        "approved_by": "Ram",
+        "developer": "unknown@example.com",
+        "at": "2026-12-18T16:10:41.220529+00:00"
+      },
+      {
+        "step": "code_review",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-18T16:22:26.366535+00:00"
+      }
+    ]
+  },
+  "owner_name": "Ram",
+  "owner_email": "thenameisramg@gmail.com",
+  "branch": "chore/bootstrap-site",
+  "handovers": [
+    {
+      "from_name": "Unknown Developer",
+      "from_email": "unknown@example.com",
+      "from_branch": "chore/bootstrap-site",
+      "to_name": "Ram",
+      "to_email": "thenameisramg@gmail.com",
+      "to_branch": "chore/bootstrap-site",
+      "at": "2026-12-18T16:22:21.183997+00:00",
+      "reason": "Same developer: Ram created this workflow in this session before Zyroz could read the git identity, so it was recorded as \"Unknown Developer\". Ram asked to approve the review and commit."
+    }
+  ],
+  "current_step_id": "ship"
+}

@@ -14,5 +14,10 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
+  // Code fences carry both themes; global.css switches to the dark set under .dark.
+  markdown: {
+    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
+  },
+
   integrations: [mdx(), sitemap()],
 });

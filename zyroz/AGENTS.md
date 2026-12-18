@@ -19,10 +19,12 @@ decision changes.
 
 - `zyroz/docs/idea.md` — Idea: Personal Website (Ram) (What is being built: problem, users, MVP features, out of scope, success criteria)
 - `zyroz/docs/techstack.md` — Tech stack (How it is built: stack, codebase layout, local services, developer commands)
+- `zyroz/docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md` — Decision: Blog post page layout and drafts
 - `zyroz/docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md` — Decision: Project page content model and fallbacks
 
 @docs/idea.md
 @docs/techstack.md
+@docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md
 @docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md
 
 ## Development workflow

@@ -79,6 +79,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     description: z.string(),
     placeholder: z.boolean().default(false),
+    // Drafts are left out of the build and the home page (see src/lib/posts.ts).
+    draft: z.boolean().default(false),
   }),
 });
 

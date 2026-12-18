@@ -1,0 +1,78 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getEntry, render } from "astro:content";
+import ProjectHeader from "../../components/ProjectHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatLongDate, isoDate } from "../../lib/format";
+import { getPublishedPosts } from "../../lib/posts";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // Posts are newest first, so the previous entry is the newer one. No wrap-around.
+    props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, newer, older } = Astro.props;
+const { title, description, date } = post.data;
+const site = await getEntry("site", "site");
+const siteName = site?.data.name ?? "Home";
+const { Content } = await render(post);
+
+const footerLink =
+  "text-body-md text-on-surface-variant transition-colors duration-120 hover:text-primary";
+---
+
+<BaseLayout title={`${title} — ${siteName}`} description={description}>
+  <div class="px-page-margin py-gutter-xl md:py-section">
+    <div class="mx-auto flex w-full max-w-2xl flex-col gap-gutter-xl md:gap-section">
+      <ProjectHeader siteName={siteName} />
+
+      <main class="flex flex-col gap-gutter-xl">
+        <header class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+          <h1 class="font-display text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
+            {title}
+          </h1>
+          <p class="text-body-md text-pretty text-on-surface-variant md:text-body-lg">
+            {description}
+          </p>
+          <time
+            datetime={isoDate(date)}
+            class="font-mono text-mono-sm text-on-surface-variant tabular-nums"
+          >
+            {formatLongDate(date)}
+          </time>
+        </header>
+
+        <article class="prose-post">
+          <Content />
+        </article>
+      </main>
+
+      <footer class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg md:flex-row md:items-start md:justify-between">
+        <a href="/#writing" class={footerLink}>
+          All writing
+        </a>
+        {(newer || older) && (
+          <nav
+            aria-label="More writing"
+            class="flex flex-col gap-gutter-sm md:items-end md:text-right"
+          >
+            {newer && (
+              <a href={`/writing/${newer.id}`} class={footerLink}>
+                Newer: {newer.data.title}
+              </a>
+            )}
+            {older && (
+              <a href={`/writing/${older.id}`} class={footerLink}>
+                Older: {older.data.title}
+              </a>
+            )}
+          </nav>
+        )}
+      </footer>
+    </div>
+  </div>
+</BaseLayout>

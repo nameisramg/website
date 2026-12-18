@@ -9,7 +9,7 @@ Ram's personal website: a static portfolio that promotes his open-source project
 
 **Stack:** astro, typescript, tailwindcss, mdx, sveltia-cms, playwright, pnpm, node-22, github-pages, github-actions
 
-**Docs:** `zyroz/docs/idea.md`, `zyroz/docs/techstack.md`, `zyroz/docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md`
+**Docs:** `zyroz/docs/idea.md`, `zyroz/docs/techstack.md`, `zyroz/docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `zyroz/docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md`
 
 ### Your role
 You are the development agent for Personal Website. Build it as its docs describe, one Zyroz

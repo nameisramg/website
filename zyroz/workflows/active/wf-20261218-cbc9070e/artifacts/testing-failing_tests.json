@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-cbc9070e",
+  "step_id": "testing",
+  "artifact_type": "failing_tests",
+  "content": "# Failing tests (red)\n\n## File and command\n- **File:** `tests/post.spec.ts`, with 8 tests across light, dark and mobile.\n- **Command:** `pnpm exec playwright test tests/post.spec.ts --timeout 6000`\n\n## Result\n21 failed, 2 skipped, 1 passed.\n- **Failures:** missing behavior. `/writing/*` routes don't exist, so the pages are the 404 (elements not found, 404 statuses and the 404 console error).\n- **Skips:** by design. \"mobile no overflow\" runs only in the mobile project.\n- **The 1 pass:** \"mobile no overflow\" also holds on the 404 page. It's a regression guard, not a red test of new behavior.\n\n## Coverage\n| Test | Requirements |\n|---|---|\n| newest post header | R3, R8 |\n| body content | R4 |\n| code follows theme | R5 |\n| newest footer, oldest footer | R6 |\n| home writing links resolve | R1 |\n| mobile no overflow | design |\n| no console errors | \u2014 |\n\nDrafts (R7) are checked during verification, as the design describes.\n",
+  "created_at": "2026-12-18T16:04:46.626482+00:00"
+}

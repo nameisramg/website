@@ -8,6 +8,7 @@ import SoftwareRow from "../components/SoftwareRow.astro";
 import WorkRow from "../components/WorkRow.astro";
 import WritingRow from "../components/WritingRow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../lib/posts";
 
 const site = await getEntry("site", "site");
 if (!site) throw new Error("src/data/site.yaml must define a `site:` entry");
@@ -21,11 +22,7 @@ const byOrder = (
 const work = (await getCollection("work")).sort(byOrder);
 const links = (await getCollection("links")).sort(byOrder);
 const projects = (await getCollection("projects")).sort(byOrder);
-const posts = (await getCollection("posts")).sort(
-  (a, b) =>
-    b.data.date.getTime() - a.data.date.getTime() ||
-    a.data.title.localeCompare(b.data.title),
-);
+const posts = await getPublishedPosts();
 ---
 
 <BaseLayout
