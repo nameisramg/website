@@ -1,0 +1,74 @@
+{
+  "workflow_id": "wf-20261218-c70b8198",
+  "step_id": "layout",
+  "feature_summary": "Stack approved (see zyroz/docs/techstack.md): Astro 7 static site, Tailwind 4, Sveltia CMS, SEO with share images, RSS, and GitHub Pages via Actions. A single repo for a single site. Node 22.24.0 is installed via nvm.",
+  "proposed_design": "A single Astro project at the repo root (no monorepo).\n- src/content/{projects,posts}/*.md(x)\n- src/data/{site,work,links}.yaml\n- src/content.config.ts\n- src/pages/ (index.astro, software/[slug].astro, writing/[slug].astro, rss.xml.ts, og/[...slug].png.ts, robots.txt.ts)\n- src/layouts/\n- src/components/\n- src/styles/global.css (Tailwind @theme tokens)\n- src/lib/ (SEO and OG helpers)\n- public/admin/{index.html,config.yml} (Sveltia CMS)\n- public/images/uploads (CMS media)\n- public/CNAME\n- .github/workflows/deploy.yml\n- .nvmrc\n- design-reference/ kept as-is for reference\n\nURLs: /, /software/<slug>, /writing/<slug>, /rss.xml, /admin.",
+  "topics": [
+    {
+      "id": "repo_structure",
+      "label": "Repository Structure",
+      "hint": "One app or several; single repo, monorepo (and which tool), or separate repos.",
+      "required": true
+    },
+    {
+      "id": "folder_layout",
+      "label": "Folder Layout",
+      "hint": "Top-level folders and how code is grouped (by feature, by layer, ...).",
+      "required": true
+    },
+    {
+      "id": "tooling",
+      "label": "Tooling",
+      "hint": "Package manager, linter, formatter, type checking, pre-commit hooks.",
+      "required": true
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "hint": "Test framework(s), unit vs integration vs end-to-end, where tests live.",
+      "required": true
+    },
+    {
+      "id": "conventions",
+      "label": "Conventions",
+      "hint": "Naming, branching, commit messages, code review expectations.",
+      "required": true
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "hint": "",
+      "required": false
+    }
+  ],
+  "artifact": "layout_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "Please confirm the codebase layout (or correct any line): (1) One repo, one Astro project at the root, no monorepo. (2) Folders: src/content (projects, posts), src/data (work, links, site YAML), src/pages, src/layouts, src/components, src/styles, src/lib; public/admin for Sveltia; .github/workflows for deploy; design-reference kept. URLs: /software/<slug>, /writing/<slug>. (3) Tooling: pnpm, Prettier, astro check for types, no pre-commit hooks. (4) Testing: astro check and a production build in CI, plus Playwright smoke tests of the main pages in light and dark mode. (5) Conventions: kebab-case file names and slugs, PascalCase components, Conventional Commits, branch prefixes from Zyroz (feature/, fix/, chore/), and pull requests into main.",
+      "topic": "repo_structure",
+      "topics": [
+        "repo_structure",
+        "folder_layout",
+        "tooling",
+        "testing",
+        "conventions"
+      ],
+      "asked_at": "2026-12-18T15:03:27.805753+00:00",
+      "answer": "Confirmed the layout as proposed: one repo with one Astro project; the src/content, src/data, pages, layouts, components, styles and lib folders; public/admin for Sveltia; the deploy workflow; pnpm, Prettier and astro check with no hooks; astro check, a build and Playwright smoke tests in CI; kebab-case/PascalCase names, Conventional Commits, Zyroz branch prefixes and PRs into main.",
+      "answered_at": "2026-12-18T15:04:10.423031+00:00",
+      "outcome": "confirmed"
+    }
+  ],
+  "topic_coverage": {
+    "repo_structure": 1,
+    "folder_layout": 1,
+    "tooling": 1,
+    "testing": 1,
+    "conventions": 1
+  },
+  "drafts": [],
+  "started_at": "2026-12-18T15:03:24.028594+00:00"
+}

@@ -1,0 +1,94 @@
+{
+  "workflow_id": "wf-20261218-c70b8198",
+  "step_id": "stack",
+  "feature_summary": "The idea step is approved; see zyroz/docs/idea.md. The site is a static portfolio built from Markdown with a home page, project pages, blog post pages and a light/dark toggle. design-reference/ holds Tailwind-based HTML mockups (Tailwind CDN config with custom color, spacing and duration tokens, Material Symbols icons) and a design system with JetBrains Mono and Instrument Sans. The machine has Node 20.10.0, npm 10.2.3, pnpm 10.24.0 and git 2.50.1.",
+  "proposed_design": "Astro (latest) as a static site generator, with content collections for projects and posts written in Markdown/MDX. Tailwind CSS v4 holds the design tokens from the design system. Fonts are self-hosted via Fontsource, and icons are inline SVG instead of the Material Symbols font. Shiki highlights code. The package manager is pnpm, TypeScript runs in strict mode, and Prettier formats the code. There is no backend. Hosting is deferred: the build output is static and works on any host.",
+  "topics": [
+    {
+      "id": "language_runtime",
+      "label": "Language & Runtime",
+      "hint": "Main language(s) and runtime versions (e.g. TypeScript on Node 22, Python 3.12).",
+      "required": true
+    },
+    {
+      "id": "frameworks",
+      "label": "Frameworks",
+      "hint": "Backend, frontend, mobile or CLI frameworks the features need.",
+      "required": true
+    },
+    {
+      "id": "data_storage",
+      "label": "Data Storage",
+      "hint": "Database(s) and why (relational, document, key-value, search, files).",
+      "required": true
+    },
+    {
+      "id": "auth_integrations",
+      "label": "Auth & Integrations",
+      "hint": "How users sign in; third-party APIs or services the MVP depends on.",
+      "required": true
+    },
+    {
+      "id": "hosting_deployment",
+      "label": "Hosting & Deployment",
+      "hint": "Where it will run later; anything that constrains the stack now.",
+      "required": true
+    },
+    {
+      "id": "team_constraints",
+      "label": "Team & Constraints",
+      "hint": "Skills the team already has, budget, licensing, company standards.",
+      "required": true
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "hint": "",
+      "required": false
+    }
+  ],
+  "artifact": "stack_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "Please confirm this tech stack (or correct any line): (1) TypeScript on Node 22 LTS, since current Astro needs Node 22+ and this Mac has Node 20.10, so you'd upgrade Node; pnpm as package manager. (2) Astro static site + Tailwind CSS v4 with the design-system tokens; self-hosted fonts; inline SVG icons; Shiki for code highlighting. (3) No database: projects, posts, work history and links live in Markdown/YAML files in the repo. (4) No sign-in and no third-party services. (5) Hosting decided later; the build is plain static files that work on Vercel, Netlify, Cloudflare Pages or GitHub Pages. (6) Built and maintained by you alone, no budget for paid services, MIT-style open source is fine.",
+      "topic": "language_runtime",
+      "topics": [
+        "language_runtime",
+        "frameworks",
+        "data_storage",
+        "auth_integrations",
+        "hosting_deployment",
+        "team_constraints"
+      ],
+      "asked_at": "2026-12-18T14:55:52.982488+00:00",
+      "answer": "Corrected: an open-source CMS must be in place to edit content (this reverses the earlier \"no CMS\" out-of-scope item). There is no server, no hosting and no paid service, so everything must be free, preferably GitHub-based (GitHub repo, and likely GitHub Pages and Actions). The user did not object to the other lines: TypeScript/Node 22/pnpm, Astro + Tailwind v4, content as files in the repo, no sign-in for visitors, solo maintainer. The CMS choice is still open.",
+      "answered_at": "2026-12-18T14:57:06.588966+00:00",
+      "outcome": "corrected"
+    },
+    {
+      "id": "q-2",
+      "question": "Which free, Git-based CMS should we use? Recommended: Sveltia CMS (edit at /admin, sign in with a GitHub token, commits to the repo; no server). Alternatives: Decap CMS (needs a free OAuth helper, e.g. a Cloudflare Worker), Keystatic (local editing only without a server), Pages CMS (free hosted editor run by a third party). Hosting would be GitHub Pages with a GitHub Actions build.",
+      "topic": "other",
+      "topics": [
+        "other"
+      ],
+      "asked_at": "2026-12-18T14:57:06.597859+00:00",
+      "answer": "Use Sveltia CMS (GitHub token sign-in, commits to the repo, no server). Hosting is GitHub Pages with a GitHub Actions build, mapped to the user's own custom domain with HTTPS; the domain name has not been given yet. Include SEO in v1: per-page title/description, canonical URLs, Open Graph/Twitter tags, sitemap, robots.txt (exclude /admin), JSON-LD (Person, BlogPosting, SoftwareSourceCode), performance, and SEO fields in the CMS. Also include auto-generated share images and an RSS feed in v1.",
+      "answered_at": "2026-12-18T15:00:43.285232+00:00",
+      "outcome": "answered"
+    }
+  ],
+  "topic_coverage": {
+    "language_runtime": 1,
+    "frameworks": 1,
+    "data_storage": 1,
+    "auth_integrations": 1,
+    "hosting_deployment": 1,
+    "team_constraints": 1
+  },
+  "drafts": [],
+  "started_at": "2026-12-18T14:55:47.793705+00:00"
+}
