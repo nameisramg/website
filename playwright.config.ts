@@ -1,0 +1,25 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// Smoke tests run against the production build served by `astro preview` on its own
+// port (4322) with --ignore-lock, so they never clash with a dev or preview server on 4321.
+export default defineConfig({
+  testDir: "tests",
+  use: { baseURL: "http://localhost:4322" },
+  webServer: {
+    command: "pnpm build && pnpm preview --port 4322 --ignore-lock",
+    url: "http://localhost:4322",
+    reuseExistingServer: false,
+    timeout: 120_000,
+  },
+  projects: [
+    {
+      name: "light",
+      use: { ...devices["Desktop Chrome"], colorScheme: "light" },
+    },
+    {
+      name: "dark",
+      use: { ...devices["Desktop Chrome"], colorScheme: "dark" },
+    },
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
+});

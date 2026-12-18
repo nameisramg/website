@@ -1,0 +1,13 @@
+dist/
+.astro/
+node_modules/
+pnpm-lock.yaml
+design-reference/
+zyroz/
+test-results/
+playwright-report/
+
+# Zyroz rewrites its managed blocks in these on every sync
+AGENTS.md
+CLAUDE.md
+README.md
