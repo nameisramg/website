@@ -1,0 +1,87 @@
+{
+  "id": "wf-20261218-633f6432",
+  "type": "feature",
+  "title": "SEO and share images",
+  "description": "Per-page title and description, canonical URLs, Open Graph and Twitter tags, robots.txt, JSON-LD (Person, SoftwareSourceCode, BlogPosting), SEO overrides in content, and share images generated at build time with Satori and resvg.",
+  "status": "completed",
+  "current_step_index": 9,
+  "created_at": "2026-12-18T16:41:59.867738+00:00",
+  "updated_at": "2026-12-18T16:53:06.110400+00:00",
+  "developer_name": "Ram",
+  "developer_email": "thenameisramg@gmail.com",
+  "jira_issue": null,
+  "metadata": {
+    "git": {
+      "base_branch": "main",
+      "first_commit": false
+    },
+    "approvals": [
+      {
+        "step": "requirements",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-18T16:43:09.088533+00:00"
+      },
+      {
+        "step": "design",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-18T16:44:49.385964+00:00"
+      },
+      {
+        "step": "verification",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-18T16:51:07.897161+00:00"
+      },
+      {
+        "step": "code_review",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-18T16:52:35.954356+00:00"
+      }
+    ],
+    "work_log": {
+      "what_was_done": "Added SEO and share images. Pages are now built as x.html, so canonical URLs, internal links, the sitemap and the RSS feed are all slash-less and served without a redirect on GitHub Pages. Every page has canonical, Open Graph and Twitter large-image tags and JSON-LD (Person, SoftwareSourceCode, BlogPosting). Projects and posts take optional SEO overrides, and site.yaml has a description. robots.txt blocks /admin and points to the sitemap. Each page gets a 1200\u00d7630 share image generated at build time with Satori and resvg in the light palette. Ram verified it live and kept all defaults.",
+      "tests": "pnpm test: 123 passed, 6 skipped (mobile-only, by design); pnpm check 0 errors; overrides and escaping verified with temporary edits",
+      "affected_files": [
+        "astro.config.mjs \u2014 build.format file, trailingSlash never",
+        "package.json, pnpm-lock.yaml \u2014 satori, @resvg/resvg-js",
+        "src/content.config.ts \u2014 site.description; seo overrides on projects and posts",
+        "src/data/site.yaml \u2014 placeholder description",
+        "src/lib/seo.ts \u2014 canonical, og path, JSON-LD helpers (new)",
+        "src/lib/og.ts \u2014 share image renderer (new)",
+        "src/layouts/BaseLayout.astro \u2014 canonical, OG, Twitter, JSON-LD",
+        "src/pages/index.astro, software/[slug].astro, writing/[slug].astro \u2014 pass SEO data",
+        "src/pages/og/[...slug].png.ts \u2014 share image route (new)",
+        "src/pages/robots.txt.ts \u2014 robots (new)",
+        "src/pages/rss.xml.ts \u2014 slash-less item links",
+        "tests/seo.spec.ts \u2014 7 tests (new)",
+        "zyroz/docs/decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md"
+      ],
+      "changelog": [
+        "Pages are built as .html files with slash-less canonical URLs",
+        "Head SEO tags and JSON-LD per page type",
+        "Optional SEO overrides and a site description",
+        "robots.txt",
+        "Generated share images for every page"
+      ],
+      "follow_ups": [
+        "After deploy on the real domain: validate link previews (LinkedIn Post Inspector, X)",
+        "Replace the placeholder site description and the X handle (@ram_builds) with real values",
+        "The placeholder domain https://example.com in astro.config.mjs must be replaced before deploy (canonical URLs, og:image, sitemap and RSS all use it)",
+        "pnpm format:check flags the app's untracked .claude/launch.json: add .claude/ to .prettierignore",
+        "Next features: Sveltia CMS (expose the seo fields and the site description), GitHub Pages deploy",
+        "Push and PR still pending: no remote, gh not signed in",
+        "Shortcut at astro.config.mjs:10: placeholder domain, replace with the owner's custom domain before the first deploy.",
+        "Shortcut at src/layouts/BaseLayout.astro:25: Astro.site is the placeholder domain until astro.config.mjs has the real one."
+      ]
+    },
+    "completed_at": "2026-12-18T16:53:06.110400+00:00"
+  },
+  "owner_name": "Ram",
+  "owner_email": "thenameisramg@gmail.com",
+  "branch": "chore/bootstrap-site",
+  "handovers": [],
+  "current_step_id": null
+}

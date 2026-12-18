@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-633f6432",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "## Commit\n- **Branch:** `chore/bootstrap-site`\n- **Message:** feat: SEO head tags, JSON-LD, robots.txt and share images (123/123 passing, 6 skipped by design)\n- **Files:**\n  - config, package files, schema, `site.yaml`\n  - `lib/seo.ts`, `lib/og.ts`\n  - `BaseLayout`, the 3 pages, `og/[...slug].png.ts`, `robots.txt.ts`, `rss.xml.ts`\n  - `tests/seo.spec.ts`\n  - the decision record\n  - the agent files and README updated by `record_decision`\n  - the workflow records\n- **Left out:** `.claude/` (the app's untracked launch config).\n\n## Pull Request\nNo PR: there's no git remote and `gh` isn't signed in; the owner chose to commit locally only. To open it later:\n1. `gh repo create personal-website --public --source . --remote origin`\n2. `git push -u origin main chore/bootstrap-site`\n3. `gh pr create --base main --head chore/bootstrap-site`\n",
+  "created_at": "2026-12-18T16:53:06.081210+00:00"
+}
