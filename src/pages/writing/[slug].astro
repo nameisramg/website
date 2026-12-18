@@ -5,6 +5,7 @@ import ProjectHeader from "../../components/ProjectHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatLongDate, isoDate } from "../../lib/format";
 import { getPublishedPosts } from "../../lib/posts";
+import { ogImagePath, postLd } from "../../lib/seo";
 
 export const getStaticPaths = (async () => {
   const posts = await getPublishedPosts();
@@ -16,16 +17,30 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, newer, older } = Astro.props;
-const { title, description, date } = post.data;
+const { title, description, date, seo } = post.data;
 const site = await getEntry("site", "site");
 const siteName = site?.data.name ?? "Home";
 const { Content } = await render(post);
+const image = seo?.image?.src ?? ogImagePath(`writing/${post.id}`);
 
 const footerLink =
   "text-body-md text-on-surface-variant transition-colors duration-120 hover:text-primary";
 ---
 
-<BaseLayout title={`${title} — ${siteName}`} description={description}>
+<BaseLayout
+  title={seo?.title ?? `${title} — ${siteName}`}
+  description={seo?.description ?? description}
+  image={image}
+  type="article"
+  jsonLd={postLd({
+    title,
+    description,
+    date,
+    url: new URL(`/writing/${post.id}`, Astro.site).href,
+    image: new URL(image, Astro.site).href,
+    author: siteName,
+  })}
+>
   <div class="px-page-margin py-gutter-xl md:py-section">
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-gutter-xl md:gap-section">
       <ProjectHeader siteName={siteName} />

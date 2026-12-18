@@ -1,15 +1,31 @@
 ---
 import { getEntry } from "astro:content";
+import { canonicalPath, jsonLdScript, ogImagePath } from "../lib/seo";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
+  /** Share image path or URL; defaults to the home page's generated image. */
+  image?: string;
+  type?: "website" | "article";
+  /** Structured data for search engines (see src/lib/seo.ts). */
+  jsonLd?: object;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  image = ogImagePath("index"),
+  type = "website",
+  jsonLd,
+} = Astro.props;
 // Names the RSS feed for feed readers (see src/pages/rss.xml.ts).
 const siteName = (await getEntry("site", "site"))?.data.name ?? "Site";
+// shortcut: Astro.site is the placeholder domain until astro.config.mjs has the real one.
+const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+const xHandle = (await getEntry("links", "x"))?.data.handle;
 ---
 
 <!doctype html>
@@ -20,6 +36,18 @@ const siteName = (await getEntry("site", "site"))?.data.name ?? "Site";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {xHandle && <meta name="twitter:creator" content={xHandle} />}
+    {jsonLd && (
+      <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
+    )}
     <link
       rel="alternate"
       type="application/rss+xml"

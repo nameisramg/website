@@ -8,6 +8,7 @@ import Icon from "../../components/Icon.astro";
 import MetaGrid from "../../components/MetaGrid.astro";
 import ProjectHeader from "../../components/ProjectHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ogImagePath, softwareLd } from "../../lib/seo";
 
 export const getStaticPaths = (async () => {
   const projects = (await getCollection("projects")).sort(
@@ -45,7 +46,20 @@ const sectionClass = "flex flex-col gap-gutter-sm md:gap-gutter-md";
 const h2Class = "font-display text-headline-md text-on-surface";
 ---
 
-<BaseLayout title={`${p.name} — ${siteName}`} description={p.description}>
+<BaseLayout
+  title={p.seo?.title ?? `${p.name} — ${siteName}`}
+  description={p.seo?.description ?? p.description}
+  image={p.seo?.image?.src ?? ogImagePath(`software/${project.id}`)}
+  jsonLd={softwareLd({
+    name: p.name,
+    description: p.description,
+    url: new URL(`/software/${project.id}`, Astro.site).href,
+    repo: p.repo,
+    stack: p.stack,
+    license: p.license,
+    author: siteName,
+  })}
+>
   <div class="px-page-margin py-gutter-xl md:py-section">
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-gutter-xl md:gap-section">
       <ProjectHeader siteName={siteName} />

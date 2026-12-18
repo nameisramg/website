@@ -18,6 +18,8 @@ export const GET: APIRoute = async (context) => {
     title: `${name} — Writing`,
     description: `Writing by ${name}, ${role}.`,
     site: context.site,
+    // Match the site's canonical URLs, which have no trailing slash.
+    trailingSlash: false,
     items: posts.map(({ id, data }) => ({
       title: data.title,
       pubDate: data.date,

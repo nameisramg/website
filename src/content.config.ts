@@ -1,6 +1,14 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import type { SchemaContext } from "astro:content";
+
+// Optional SEO overrides for a page: title, description and share image.
+const seo = ({ image }: SchemaContext) =>
+  z
+    .object({ title: z.string(), description: z.string(), image: image() })
+    .partial()
+    .optional();
 
 // Site settings: one entry, id "site" (the top-level key in site.yaml).
 const site = defineCollection({
@@ -9,6 +17,8 @@ const site = defineCollection({
     name: z.string(),
     role: z.string(),
     email: z.email(),
+    // The home page's meta description and share text.
+    description: z.string().optional(),
     // Shown in the header as "last updated".
     updated: z.coerce.date(),
   }),
@@ -42,6 +52,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z
       .object({
+        seo: seo({ image }),
         name: z.string(),
         description: z.string(),
         // Display label, e.g. "1.4M".
@@ -74,14 +85,16 @@ const projects = defineCollection({
 
 const posts = defineCollection({
   loader: glob({ pattern: "*.{md,mdx}", base: "src/content/posts" }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    description: z.string(),
-    placeholder: z.boolean().default(false),
-    // Drafts are left out of the build and the home page (see src/lib/posts.ts).
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      seo: seo({ image }),
+      title: z.string(),
+      date: z.coerce.date(),
+      description: z.string(),
+      placeholder: z.boolean().default(false),
+      // Drafts are left out of the build and the home page (see src/lib/posts.ts).
+      draft: z.boolean().default(false),
+    }),
 });
 
 export const collections = { site, work, links, projects, posts };

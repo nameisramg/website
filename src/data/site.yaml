@@ -3,4 +3,5 @@ site:
   name: Ram
   role: Software Developer
   email: ram@ram.dev
+  description: Ram is a software developer who builds open-source tools for tracing, diffing and databases, and writes about distributed systems.
   updated: 2026-12-07

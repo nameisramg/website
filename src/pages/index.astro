@@ -9,10 +9,11 @@ import WorkRow from "../components/WorkRow.astro";
 import WritingRow from "../components/WritingRow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublishedPosts } from "../lib/posts";
+import { personLd } from "../lib/seo";
 
 const site = await getEntry("site", "site");
 if (!site) throw new Error("src/data/site.yaml must define a `site:` entry");
-const { name, role, email, updated } = site.data;
+const { name, role, email, updated, description } = site.data;
 
 const byOrder = (
   a: { data: { order: number } },
@@ -27,7 +28,13 @@ const posts = await getPublishedPosts();
 
 <BaseLayout
   title={`${name} — ${role}`}
-  description={`${name}, ${role}. Work, software and writing.`}
+  description={description ?? `${name}, ${role}. Work, software and writing.`}
+  jsonLd={personLd({
+    name,
+    role,
+    url: new URL("/", Astro.site).href,
+    sameAs: links.map((link) => link.data.url),
+  })}
 >
   <div class="px-page-margin py-gutter-xl md:py-section">
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-gutter-xl md:gap-section">

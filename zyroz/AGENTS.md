@@ -22,12 +22,14 @@ decision changes.
 - `zyroz/docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md` — Decision: Blog post page layout and drafts
 - `zyroz/docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md` — Decision: Project page content model and fallbacks
 - `zyroz/docs/decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md` — Decision: RSS feed: summaries, autodiscovery only, links from file names
+- `zyroz/docs/decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md` — Decision: SEO: slash-less canonical URLs and generated share images
 
 @docs/idea.md
 @docs/techstack.md
 @docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md
 @docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md
 @docs/decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md
+@docs/decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md
 
 ## Development workflow
 All development work is managed through Zyroz workflows:
