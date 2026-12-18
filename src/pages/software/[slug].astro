@@ -1,0 +1,170 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, getEntry, render } from "astro:content";
+import { Image } from "astro:assets";
+import CodeBlock from "../../components/CodeBlock.astro";
+import CopyCommand from "../../components/CopyCommand.astro";
+import Icon from "../../components/Icon.astro";
+import MetaGrid from "../../components/MetaGrid.astro";
+import ProjectHeader from "../../components/ProjectHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (async () => {
+  const projects = (await getCollection("projects")).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      // The following project by order, wrapping from the last to the first.
+      next: projects.length > 1 ? projects[(i + 1) % projects.length] : null,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, next } = Astro.props;
+const p = project.data;
+const site = await getEntry("site", "site");
+const siteName = site?.data.name ?? "Home";
+
+const { Content } = await render(project);
+const hasOverview = !!project.body?.trim();
+
+const hasActions = !!(p.repo || p.install);
+const downloads = p.downloadsPeriod
+  ? `${p.downloads} / ${p.downloadsPeriod}`
+  : p.downloads;
+const meta = [
+  { label: "Downloads", value: downloads },
+  { label: "Stack", value: p.stack.join(" · ") },
+  { label: "License", value: p.license },
+];
+
+const sectionClass = "flex flex-col gap-gutter-sm md:gap-gutter-md";
+const h2Class = "font-display text-headline-md text-on-surface";
+---
+
+<BaseLayout title={`${p.name} — ${siteName}`} description={p.description}>
+  <div class="px-page-margin py-gutter-xl md:py-section">
+    <div class="mx-auto flex w-full max-w-2xl flex-col gap-gutter-xl md:gap-section">
+      <ProjectHeader siteName={siteName} />
+
+      <main class="flex flex-col gap-gutter-xl md:gap-section">
+        <!-- Without buttons, the details grid's own bottom line closes the block. -->
+        <section
+          class:list={[
+            "flex flex-col gap-gutter-md md:gap-gutter-lg",
+            hasActions && "border-b border-outline-variant pb-gutter-lg",
+          ]}
+        >
+          <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm">
+            <div class="flex items-baseline justify-between gap-gutter-sm md:gap-gutter-md">
+              <h1 class="font-display text-display-lg-mobile text-on-surface md:text-display-lg">
+                {p.name}
+              </h1>
+              {p.version && (
+                <span
+                  data-version
+                  class="inline-flex shrink-0 items-center rounded-sm bg-surface-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-variant tabular-nums"
+                >
+                  {p.version}
+                </span>
+              )}
+            </div>
+            <p class="text-body-md text-pretty text-on-surface-variant md:text-body-lg">
+              {p.description}
+              {/[.!?]$/.test(p.description) ? "" : "."}
+            </p>
+          </div>
+
+          <MetaGrid items={meta} />
+
+          {hasActions && (
+            <div class="flex flex-col gap-gutter-sm md:flex-row md:flex-wrap md:items-center md:gap-gutter-md">
+              {p.repo && (
+                <a
+                  href={p.repo}
+                  class="inline-flex w-full items-center justify-center rounded bg-primary px-gutter-md py-gutter-sm text-label-lg text-on-primary transition-colors duration-120 ease-state-change hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-auto"
+                >
+                  View on GitHub
+                </a>
+              )}
+              {p.install && <CopyCommand command={p.install} />}
+            </div>
+          )}
+        </section>
+
+        {p.preview && p.previewAlt && (
+          <figure>
+            <Image
+              src={p.preview}
+              alt={p.previewAlt}
+              width={1344}
+              class="h-48 w-full rounded-lg border border-outline-variant/60 object-cover md:h-64"
+            />
+          </figure>
+        )}
+
+        {hasOverview && (
+          <section aria-labelledby="overview-heading" class={sectionClass}>
+            <h2 id="overview-heading" class={h2Class}>
+              Overview
+            </h2>
+            <div class="prose-overview flex max-w-prose flex-col gap-gutter-md">
+              <Content />
+            </div>
+          </section>
+        )}
+
+        {p.usage && (
+          <section aria-labelledby="usage-heading" class={sectionClass}>
+            <h2 id="usage-heading" class={h2Class}>
+              Usage
+            </h2>
+            <CodeBlock code={p.usage.code} lang={p.usage.lang} />
+          </section>
+        )}
+
+        {p.highlights.length > 0 && (
+          <section
+            aria-labelledby="design-choices-heading"
+            class={sectionClass}
+          >
+            <h2 id="design-choices-heading" class={h2Class}>
+              Design choices
+            </h2>
+            <ul class="flex flex-col gap-gutter-xs">
+              {p.highlights.map(({ title, description }) => (
+                <li class="flex flex-col gap-gutter-xs border-b border-outline-variant/40 py-gutter-sm last:border-b-0">
+                  <span class="text-title-md text-on-surface">{title}</span>
+                  <span class="text-body-md text-pretty text-on-surface-variant">
+                    {description}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </main>
+
+      <footer class="flex items-center justify-between gap-gutter-md border-t border-outline-variant pt-gutter-lg">
+        <a
+          href="/#software"
+          class="text-body-md text-on-surface-variant transition-colors duration-120 hover:text-primary"
+        >
+          All software
+        </a>
+        {next && (
+          <a
+            href={`/software/${next.id}`}
+            class="inline-flex items-center gap-gutter-xs text-on-surface transition-colors duration-120 hover:text-primary"
+          >
+            <span class="text-body-md">Next: {next.data.name}</span>
+            <Icon name="arrow_forward" size={18} />
+          </a>
+        )}
+      </footer>
+    </div>
+  </div>
+</BaseLayout>

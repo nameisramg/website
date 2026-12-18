@@ -5,5 +5,3 @@ downloads: "42.1K"
 order: 4
 placeholder: true
 ---
-
-Placeholder project from the design mockups.

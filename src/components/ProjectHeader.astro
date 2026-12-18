@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  siteName: string;
+}
+
+const { siteName } = Astro.props;
+---
+
+<header class="flex items-center justify-between gap-gutter-md">
+  <a
+    href="/"
+    class="-ml-gutter-sm inline-flex items-center gap-gutter-xs rounded-md px-gutter-sm py-gutter-xs text-on-surface-variant transition-colors duration-120 ease-state-change hover:text-on-surface active:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hover:bg-surface-container-low"
+  >
+    <Icon name="arrow_back" size={18} />
+    <span class="text-label-lg">{siteName}</span>
+  </a>
+  <ThemeToggle />
+</header>

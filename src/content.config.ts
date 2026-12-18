@@ -38,16 +38,38 @@ const links = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/projects" }),
+  // The Markdown body is the project page's Overview.
   schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      description: z.string(),
-      // Display label, e.g. "1.4M".
-      downloads: z.string(),
-      order: z.number().int(),
-      thumbnail: image().optional(),
-      placeholder: z.boolean().default(false),
-    }),
+    z
+      .object({
+        name: z.string(),
+        description: z.string(),
+        // Display label, e.g. "1.4M".
+        downloads: z.string(),
+        order: z.number().int(),
+        thumbnail: image().optional(),
+        placeholder: z.boolean().default(false),
+        // Project page details; every one is optional and hidden when missing.
+        version: z.string().optional(),
+        // Shown after the downloads on the project page: "1.4M / mo".
+        downloadsPeriod: z.string().optional(),
+        stack: z.array(z.string()).default([]),
+        license: z.string().optional(),
+        repo: z.url().optional(),
+        install: z.string().optional(),
+        preview: image().optional(),
+        previewAlt: z.string().optional(),
+        usage: z
+          .object({ code: z.string(), lang: z.string().default("ts") })
+          .optional(),
+        highlights: z
+          .array(z.object({ title: z.string(), description: z.string() }))
+          .default([]),
+      })
+      .refine((p) => !p.preview || !!p.previewAlt, {
+        message: "previewAlt is required when preview is set",
+        path: ["previewAlt"],
+      }),
 });
 
 const posts = defineCollection({

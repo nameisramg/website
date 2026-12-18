@@ -187,3 +187,46 @@
     @apply bg-background font-sans text-on-background antialiased;
   }
 }
+
+/*
+ * Shiki code blocks (CodeBlock.astro): Astro renders the light theme inline and the
+ * dark theme as --shiki-dark variables. Use the token surface, and the dark set under .dark.
+ */
+.astro-code {
+  background-color: var(--surface-container-low) !important;
+}
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+/* Project Overview (Markdown body): mockup type scale, first paragraph in full ink. */
+.prose-overview > p {
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md--line-height);
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+.prose-overview > p:first-child {
+  color: var(--on-surface);
+}
+@media (min-width: 48rem) {
+  .prose-overview > p {
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
+  }
+}
+.prose-overview a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-overview :where(ul, ol) {
+  padding-left: 1.25rem;
+  list-style: revert;
+  color: var(--on-surface-variant);
+}
+.prose-overview code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
