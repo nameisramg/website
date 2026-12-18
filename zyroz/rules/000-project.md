@@ -1,7 +1,7 @@
 # Project: Personal Website
 
 **Scale:** mvp
-**Phase:** greenfield
+**Phase:** brownfield
 **Domain:** personal-portfolio
 **Stack:** astro, typescript, tailwindcss, mdx, sveltia-cms, playwright, pnpm, node-22, github-pages, github-actions
 **Topology:** single

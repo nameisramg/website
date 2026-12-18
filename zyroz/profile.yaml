@@ -1,6 +1,6 @@
 name: Personal Website
 scale: mvp
-phase: greenfield
+phase: brownfield
 domain: personal-portfolio
 stack:
 - astro

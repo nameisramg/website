@@ -38,3 +38,10 @@ Scaffolded Astro 7.5.2 (official minimal template) with Tailwind 4.3, MDX, sitem
 *Completed at: 2026-12-18T15:15:23.268562+00:00*
 
 Docs verified (idea.md, techstack.md), 3 KB decision entries saved, profile updated, README expanded, sync_project run with the README section, and bootstrap_summary saved with 8 suggested feature workflows.
+
+## Step 6: Commit & Pull Request
+*Completed at: 2026-12-18T15:18:53.099887+00:00*
+
+*Approved by: Ram*
+
+Committed locally: 0d6c73c on main (Zyroz setup and design reference, the repo's first commit) and 5183280 on chore/bootstrap-site (site base, 6/6 passing). No PR: no remote and no gh login, and the user chose local commits only. The commands to open the PR later are in the pull_request artifact.
