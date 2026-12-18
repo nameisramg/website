@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-9a6d4604",
+  "step_id": "implementation",
+  "artifact_type": "test_results",
+  "content": "# Test results (green)\n\n- **`pnpm test`:** 102 passed, 6 skipped. The skips are the mobile-only tests in the desktop projects, by design. `tests/rss.spec.ts`: 9/9.\n- **`pnpm check`:** 0 errors, 0 warnings, 0 hints.\n- **Prettier on this work's files** (`src`, `tests`, config, package.json): clean. `pnpm format:check` still flags only the app's untracked `.claude/launch.json`, which is not this work.\n- **Drafts and escaping, manual:** I temporarily set `draft: true` on schema-drift and gave backpressure the title `Backpressure & <buffers> for \"log\" shippers`, then built.\n  - The feed had 3 items, with no schema-drift.\n  - The title came out as `Backpressure &amp; &lt;buffers&gt; for &quot;log&quot; shippers`.\n  - Both files were restored (no git diff), and a rebuild gave 4 items.\n- **Dev server** (`.claude/launch.json`): `/rss.xml` renders the feed. The home page head has the alternate link, href `/rss.xml`, title \"Ram \u2014 Writing\". No console errors.\n",
+  "created_at": "2026-12-18T16:33:57.243305+00:00"
+}

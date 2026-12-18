@@ -1,4 +1,5 @@
 ---
+import { getEntry } from "astro:content";
 import "../styles/global.css";
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+// Names the RSS feed for feed readers (see src/pages/rss.xml.ts).
+const siteName = (await getEntry("site", "site"))?.data.name ?? "Site";
 ---
 
 <!doctype html>
@@ -17,6 +20,12 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteName} — Writing`}
+      href="/rss.xml"
+    />
     <script is:inline>
       // Apply the saved or system theme before paint to avoid a flash.
       (() => {

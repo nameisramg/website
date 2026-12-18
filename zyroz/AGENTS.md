@@ -21,11 +21,13 @@ decision changes.
 - `zyroz/docs/techstack.md` — Tech stack (How it is built: stack, codebase layout, local services, developer commands)
 - `zyroz/docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md` — Decision: Blog post page layout and drafts
 - `zyroz/docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md` — Decision: Project page content model and fallbacks
+- `zyroz/docs/decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md` — Decision: RSS feed: summaries, autodiscovery only, links from file names
 
 @docs/idea.md
 @docs/techstack.md
 @docs/decisions/2026-12-18-blog-post-page-layout-and-drafts.md
 @docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md
+@docs/decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md
 
 ## Development workflow
 All development work is managed through Zyroz workflows:
