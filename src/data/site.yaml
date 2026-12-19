@@ -1,7 +1,6 @@
-# Placeholder content from the design mockups. Replace with your own details.
 site:
   name: Ram
-  role: Software Developer
-  email: ram@ram.dev
-  description: Ram is a software developer who builds open-source tools for tracing, diffing and databases, and writes about distributed systems.
-  updated: 2026-12-07
+  role: Engineering Manager
+  email: ramachandrangunasekeran@gmail.com
+  description: Ram is an engineering manager and architect in Chennai who builds scalable web, mobile and backend systems with TypeScript, React, Node and MongoDB.
+  updated: 2026-12-19

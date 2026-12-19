@@ -21,7 +21,7 @@ The site is static, has no server and costs nothing to run.
   - JetBrains Mono and Instrument Sans (weights 400, 500 and 600), self-hosted through Fontsource 5.3.
   - Icons are inline SVG; the mockups' Material Symbols font is not used.
 - **Content:** Astro content collections.
-  - `projects` and `posts` are Markdown/MDX files.
+  - `projects` and `posts` are Markdown/MDX files. Both have a `draft` switch; drafts are left out of the site.
   - Work history, links and site settings are YAML files.
 - **Code highlighting:** Shiki, with light and dark themes.
 - **CMS:** Sveltia CMS at `/admin`.
@@ -65,12 +65,13 @@ src/pages/robots.txt.ts
 src/layouts/                    BaseLayout (head, SEO, theme script)
 src/components/                 PascalCase .astro components
 src/styles/global.css           Tailwind @theme tokens, light and dark
-src/lib/                        seo, og, format helpers
+src/lib/                        seo, og, format, posts and projects helpers
 public/admin/                   Sveltia CMS (index.html, config.yml)
 public/images/uploads/          CMS media
 public/CNAME                    custom domain
 .github/workflows/deploy.yml    check, build, test, deploy to Pages
 tests/                          Playwright smoke tests
+tests/fixtures/projects/        test-only projects (TEST_FIXTURES=1)
 design-reference/               design source, read-only
 ```
 
@@ -80,6 +81,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 
 - CI runs `astro check`, `astro build` and the Playwright smoke tests.
 - The smoke tests load `/`, a project page and a post page in light and dark mode, and check that there are no console errors.
+- The Playwright build sets `TEST_FIXTURES=1`, so projects come from `tests/fixtures/projects/` (published copies of the placeholders plus one draft) instead of `src/content/projects/`. Project page tests therefore don't depend on which real projects are published.
 
 ## Conventions
 
@@ -97,7 +99,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
   - The site URL (custom domain) is set in `astro.config.mjs`.
   - `public/CNAME` holds the domain for GitHub Pages.
 - **CMS locally:** open http://localhost:4321/admin in Chrome or Edge and choose "Work with Local Repository". It edits the files on disk.
-- **Seed content:** placeholders from the mockups, marked as such, to be replaced through the CMS.
+- **Content:** site settings and work history are real (from the owner's resume). Projects are placeholder drafts kept as examples; posts are still placeholders, to be replaced through the CMS.
 
 ### Developer commands
 
@@ -107,7 +109,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 | `pnpm build` | Static build into `dist/` |
 | `pnpm preview` | Serve the built site |
 | `pnpm check` | `astro check` (types and content schemas) |
-| `pnpm test` | Builds the site, serves it with `astro preview --port 4322 --ignore-lock`, and runs the Playwright smoke tests (light, dark, mobile) |
+| `pnpm test` | Builds the site with the test fixtures, serves it with `astro preview --port 4322 --ignore-lock`, and runs the Playwright smoke tests (light, dark, mobile) |
 | `pnpm format:check` | Prettier check without writing |
 | `pnpm format` | Prettier |
 

@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-208a7e18",
+  "step_id": "spec",
+  "artifact_type": "implementation_spec",
+  "content": "# Implementation spec\n\n## Tasks\n1. **Fixtures:** copy the 4 project files to `tests/fixtures/projects/`; add `hidden-project.md` (`draft: true`).\n2. **Config:** projects loader base switches to `tests/fixtures/projects` when `process.env.TEST_FIXTURES`; `draft` field on projects. Playwright webServer `env: { TEST_FIXTURES: \"1\" }`.\n3. **Helper:** `src/lib/projects.ts` `getPublishedProjects()`; use it in `index.astro`, `software/[slug].astro`, `og/[...slug].png.ts`.\n4. **Content:** `draft: true` on the 4 real projects; `site.yaml`, `work.yaml`, `links.yaml` per the design.\n5. **Tests (red first):** draft hidden (no `/software/hidden-project` page, share image or home row); home email, Elsewhere has no GitHub/X rows; work rows show Engineering Manager at Saama 2026 \u2013 Present; SEO: no `twitter:creator`; role in the home title.\n6. Check, format, full suite; look at the home page on the dev server.\n\n## Review focus\n- No `getCollection(\"projects\")` left outside the helper.\n- The real build (no `TEST_FIXTURES`) has no `/software/*` pages, no software share images, no Software section and no sitemap entries for them.\n- The test build never reads `src/content/projects`; a fixture drift is caught by `pnpm check`.\n- No phone number, street or education anywhere in the repo's content.\n",
+  "created_at": "2026-12-19T06:56:59.322210+00:00"
+}

@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import { Image } from "astro:assets";
 import CodeBlock from "../../components/CodeBlock.astro";
 import CopyCommand from "../../components/CopyCommand.astro";
@@ -8,12 +8,11 @@ import Icon from "../../components/Icon.astro";
 import MetaGrid from "../../components/MetaGrid.astro";
 import ProjectHeader from "../../components/ProjectHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedProjects } from "../../lib/projects";
 import { ogImagePath, softwareLd } from "../../lib/seo";
 
 export const getStaticPaths = (async () => {
-  const projects = (await getCollection("projects")).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
+  const projects = await getPublishedProjects();
   return projects.map((project, i) => ({
     params: { slug: project.id },
     props: {

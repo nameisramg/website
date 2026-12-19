@@ -1,30 +1,41 @@
-# Placeholder content from the design mockups. Replace with your own work history.
-- id: stripe
-  company: Stripe
-  role: Staff Software Engineer, Ledger Core
-  start: 2024
+- id: saama-em
+  company: Saama Technologies
+  role: "Engineering Manager"
+  start: 2026
   order: 1
-- id: linear
-  company: Linear
-  role: Senior Systems Engineer, Sync Engine
-  start: 2022
-  end: 2024
+- id: saama-architect
+  company: Saama Technologies
+  role: "Technical Architect & Lead"
+  start: 2023
+  end: 2026
   order: 2
-- id: planetscale
-  company: PlanetScale
-  role: Database Runtime Engineer
+- id: wekan-realm
+  company: Wekan Enterprise Solutions
+  role: "Technical & Solution Architect (MongoDB Realm)"
   start: 2020
-  end: 2022
+  end: 2023
   order: 3
-- id: hashicorp
-  company: HashiCorp
-  role: Software Engineer, Nomad Scheduler
-  start: 2018
+- id: wekan-core
+  company: Wekan Enterprise Solutions
+  role: "Core Architect & Technical Solutions"
+  start: 2019
   end: 2020
   order: 4
-- id: kestrel
-  company: Kestrel
-  role: Co-founder, Distributed Tracing (Acquired)
-  start: 2017
-  end: 2018
+- id: wekan-fullstack
+  company: Wekan Enterprise Solutions
+  role: "Full Stack Developer"
+  start: 2018
+  end: 2019
   order: 5
+- id: quadkast
+  company: Quadkast Technologies
+  role: "Co-founder & Full Stack Developer"
+  start: 2016
+  end: 2018
+  order: 6
+- id: contus
+  company: Contus Interactive
+  role: "Application Developer"
+  start: 2014
+  end: 2016
+  order: 7

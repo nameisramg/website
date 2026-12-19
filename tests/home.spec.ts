@@ -6,9 +6,9 @@ test.beforeEach(async ({ page }) => {
 
 test("header shows name, role and updated date", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ram");
-  await expect(page.locator("header")).toContainText("Software Developer");
-  await expect(page.locator('header time[datetime="2026-12-07"]')).toHaveText(
-    "7 December",
+  await expect(page.locator("header")).toContainText("Engineering Manager");
+  await expect(page.locator('header time[datetime="2026-12-19"]')).toHaveText(
+    "19 December",
   );
 });
 
@@ -45,13 +45,14 @@ test("sections in order", async ({ page }) => {
 
 test("work rows", async ({ page }) => {
   const rows = page.locator('section[aria-labelledby="work-heading"] li');
-  await expect(rows).toHaveCount(5);
-  await expect(rows.first()).toContainText("Stripe");
-  await expect(rows.first()).toContainText(
-    "Staff Software Engineer, Ledger Core",
-  );
-  await expect(rows.first()).toContainText("2024 – Present");
-  await expect(rows.nth(1)).toContainText("2022 – 2024");
+  await expect(rows).toHaveCount(7);
+  await expect(rows.first()).toContainText("Saama Technologies");
+  await expect(rows.first()).toContainText("Engineering Manager");
+  await expect(rows.first()).toContainText("2026 – Present");
+  await expect(rows.nth(1)).toContainText("Technical Architect & Lead");
+  await expect(rows.nth(1)).toContainText("2023 – 2026");
+  await expect(rows.last()).toContainText("Contus Interactive");
+  await expect(rows.last()).toContainText("2014 – 2016");
 });
 
 test("software rows", async ({ page }) => {
@@ -68,6 +69,18 @@ test("software rows", async ({ page }) => {
   await expect(links.first()).toContainText("1.4M");
 });
 
+// The test build reads tests/fixtures/projects, which has one drafted project.
+test("drafted projects are hidden", async ({ page, request }) => {
+  const software = page.locator('section[aria-labelledby="software-heading"]');
+  await expect(software).not.toContainText("Hidden Project");
+  expect((await request.get("/software/hidden-project")).status()).toBe(404);
+  expect((await request.get("/og/software/hidden-project.png")).status()).toBe(
+    404,
+  );
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).not.toContain("hidden-project");
+});
+
 test("writing rows newest first", async ({ page }) => {
   const links = page.locator('section[aria-labelledby="writing-heading"] a');
   const hrefs = await links.evaluateAll((els) =>
@@ -82,19 +95,12 @@ test("writing rows newest first", async ({ page }) => {
   await expect(links.first()).toContainText("Nov 2026");
 });
 
-test("elsewhere links", async ({ page }) => {
+test("elsewhere shows the email only", async ({ page }) => {
   const section = page.locator('section[aria-labelledby="elsewhere-heading"]');
-  await expect(section.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
-    "href",
-    "https://github.com/ramdev",
-  );
-  await expect(section.getByRole("link", { name: /^X/ })).toHaveAttribute(
-    "href",
-    "https://x.com/ram_builds",
-  );
+  await expect(section.getByRole("link")).toHaveCount(1);
   await expect(section.getByRole("link", { name: "Email" })).toHaveAttribute(
     "href",
-    "mailto:ram@ram.dev",
+    "mailto:ramachandrangunasekeran@gmail.com",
   );
 });
 
@@ -104,7 +110,7 @@ test("copy email", async ({ page, context }) => {
   await button.click();
   await expect(button).toHaveAttribute("data-copied", "");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "ram@ram.dev",
+    "ramachandrangunasekeran@gmail.com",
   );
 });
 
@@ -129,10 +135,8 @@ test("mobile layout stacks and does not overflow", async ({
   const row = page
     .locator('section[aria-labelledby="work-heading"] li')
     .first();
-  const company = await row.getByText("Stripe").boundingBox();
-  const role = await row
-    .getByText("Staff Software Engineer, Ledger Core")
-    .boundingBox();
+  const company = await row.getByText("Saama Technologies").boundingBox();
+  const role = await row.getByText("Engineering Manager").boundingBox();
   expect(role!.y).toBeGreaterThan(company!.y);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,

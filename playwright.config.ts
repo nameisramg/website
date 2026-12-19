@@ -10,6 +10,8 @@ export default defineConfig({
     url: "http://localhost:4322",
     reuseExistingServer: false,
     timeout: 120_000,
+    // Builds with tests/fixtures/projects instead of the real (drafted) projects.
+    env: { TEST_FIXTURES: "1" },
   },
   projects: [
     {

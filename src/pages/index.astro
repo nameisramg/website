@@ -9,6 +9,7 @@ import WorkRow from "../components/WorkRow.astro";
 import WritingRow from "../components/WritingRow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublishedPosts } from "../lib/posts";
+import { getPublishedProjects } from "../lib/projects";
 import { personLd } from "../lib/seo";
 
 const site = await getEntry("site", "site");
@@ -22,7 +23,7 @@ const byOrder = (
 
 const work = (await getCollection("work")).sort(byOrder);
 const links = (await getCollection("links")).sort(byOrder);
-const projects = (await getCollection("projects")).sort(byOrder);
+const projects = await getPublishedProjects();
 const posts = await getPublishedPosts();
 ---
 

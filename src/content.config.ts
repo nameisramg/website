@@ -47,7 +47,14 @@ const links = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: "*.md", base: "src/content/projects" }),
+  // The Playwright build sets TEST_FIXTURES to use test-only projects, so the project
+  // pages stay tested while every real project is a draft.
+  loader: glob({
+    pattern: "*.md",
+    base: process.env.TEST_FIXTURES
+      ? "tests/fixtures/projects"
+      : "src/content/projects",
+  }),
   // The Markdown body is the project page's Overview.
   schema: ({ image }) =>
     z
@@ -60,6 +67,8 @@ const projects = defineCollection({
         order: z.number().int(),
         thumbnail: image().optional(),
         placeholder: z.boolean().default(false),
+        // A draft gets no home row, page, share image or sitemap entry.
+        draft: z.boolean().default(false),
         // Project page details; every one is optional and hidden when missing.
         version: z.string().optional(),
         // Shown after the downloads on the project page: "1.4M / mo".
