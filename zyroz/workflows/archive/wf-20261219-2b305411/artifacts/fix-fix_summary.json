@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-2b305411",
+  "step_id": "fix",
+  "artifact_type": "fix_summary",
+  "content": "# Fix\n\n- `src/data/site.yaml`: `email: hello@thenameisramg.in`.\n- `tests/home.spec.ts`: the two email assertions expect the new address.\n\nResults: `pnpm check` 0 errors; `pnpm test` 129 passed, 6 skipped (by design). Real build: `dist/index.html` has `hello@thenameisramg.in`; the old address appears nowhere in dist, src or tests.\n",
+  "created_at": "2026-12-19T07:17:44.837800+00:00"
+}

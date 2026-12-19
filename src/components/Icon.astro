@@ -1,0 +1,49 @@
+---
+// Inline outline icons standing in for the mockups' Material Symbols font.
+interface Props {
+  name:
+    | "dark_mode"
+    | "light_mode"
+    | "content_copy"
+    | "check"
+    | "arrow_back"
+    | "arrow_forward";
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class={className}
+>
+  {name === "dark_mode" && (
+    <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
+  )}
+  {name === "light_mode" && (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  )}
+  {name === "content_copy" && (
+    <>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V6a2 2 0 0 1 2-2h8" />
+    </>
+  )}
+  {name === "check" && <path d="M5 12.5 10 17.5 19 7" />}
+  {name === "arrow_back" && <path d="M19 12H5M11 6l-6 6 6 6" />}
+  {name === "arrow_forward" && <path d="M5 12h14M13 6l6 6-6 6" />}
+</svg>

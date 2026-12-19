@@ -1,0 +1,86 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import EmailRow from "../components/EmailRow.astro";
+import LinkRow from "../components/LinkRow.astro";
+import Section from "../components/Section.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SoftwareRow from "../components/SoftwareRow.astro";
+import WorkRow from "../components/WorkRow.astro";
+import WritingRow from "../components/WritingRow.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../lib/posts";
+import { getPublishedProjects } from "../lib/projects";
+import { personLd } from "../lib/seo";
+
+const site = await getEntry("site", "site");
+if (!site) throw new Error("src/data/site.yaml must define a `site:` entry");
+const { name, role, email, updated, description } = site.data;
+
+const byOrder = (
+  a: { data: { order: number } },
+  b: { data: { order: number } },
+) => a.data.order - b.data.order;
+
+const work = (await getCollection("work")).sort(byOrder);
+const links = (await getCollection("links")).sort(byOrder);
+const projects = await getPublishedProjects();
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title={`${name} — ${role}`}
+  description={description ?? `${name}, ${role}. Work, software and writing.`}
+  jsonLd={personLd({
+    name,
+    role,
+    url: new URL("/", Astro.site).href,
+    sameAs: links.map((link) => link.data.url),
+  })}
+>
+  <div class="px-page-margin py-gutter-xl md:py-section">
+    <div class="mx-auto flex w-full max-w-2xl flex-col gap-gutter-xl md:gap-section">
+      <SiteHeader name={name} role={role} updated={updated} />
+
+      <main class="flex flex-col gap-gutter-xl md:gap-section">
+        <Section id="work" title="Work" show={work.length > 0}>
+          {work.map(({ data }) => (
+            <WorkRow {...data} />
+          ))}
+        </Section>
+
+        <Section id="software" title="Software" show={projects.length > 0}>
+          {projects.map(({ id, data }) => (
+            <SoftwareRow
+              href={`/software/${id}`}
+              name={data.name}
+              description={data.description}
+              downloads={data.downloads}
+              thumbnail={data.thumbnail}
+            />
+          ))}
+        </Section>
+
+        <Section id="writing" title="Writing" show={posts.length > 0}>
+          {posts.map(({ id, data }) => (
+            <WritingRow
+              href={`/writing/${id}`}
+              title={data.title}
+              date={data.date}
+            />
+          ))}
+        </Section>
+
+        <Section
+          id="elsewhere"
+          title="Elsewhere"
+          show={links.length > 0 || !!email}
+        >
+          {links.map(({ data }) => (
+            <LinkRow {...data} />
+          ))}
+          <EmailRow email={email} />
+        </Section>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

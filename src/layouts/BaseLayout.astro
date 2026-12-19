@@ -1,0 +1,76 @@
+---
+import { getEntry } from "astro:content";
+import { canonicalPath, jsonLdScript, ogImagePath } from "../lib/seo";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Share image path or URL; defaults to the home page's generated image. */
+  image?: string;
+  type?: "website" | "article";
+  /** Structured data for search engines (see src/lib/seo.ts). */
+  jsonLd?: object;
+}
+
+const {
+  title,
+  description,
+  image = ogImagePath("index"),
+  type = "website",
+  jsonLd,
+} = Astro.props;
+// Names the RSS feed for feed readers (see src/pages/rss.xml.ts).
+const siteName = (await getEntry("site", "site"))?.data.name ?? "Site";
+// shortcut: Astro.site is the placeholder domain until astro.config.mjs has the real one.
+const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+const xHandle = (await getEntry("links", "x"))?.data.handle;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {xHandle && <meta name="twitter:creator" content={xHandle} />}
+    {jsonLd && (
+      <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
+    )}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteName} — Writing`}
+      href="/rss.xml"
+    />
+    <script is:inline>
+      // Apply the saved or system theme before paint to avoid a flash.
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {
+          // Storage blocked: fall back to the system setting.
+        }
+        const dark = saved
+          ? saved === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-9a6d4604",
+  "step_id": "requirements",
+  "artifact_type": "requirements_doc",
+  "content": "# Requirements: RSS feed\n\n## Functional\n- **R1:** `/rss.xml` is a valid RSS 2.0 feed, built at build time.\n  - Title: \"<name> \u2014 Writing\".\n  - Description: \"Writing by <name>, <role>.\" Both values come from `site.yaml`.\n  - The channel link is the site root.\n- **R2:** one item per published post, newest first.\n  - title, `pubDate`, description, and the link `<site>/writing/<id>/`-style absolute URL.\n  - No full content.\n- **R3:** drafts are excluded through `getPublishedPosts()`.\n- **R4:** every page's head has `<link rel=\"alternate\" type=\"application/rss+xml\" title=\"<name> \u2014 Writing\" href=\"/rss.xml\">`.\n- **R5:** no visible RSS link.\n\n## Constraints\n- Use `@astrojs/rss`, as named in techstack.md; it is the one new dependency.\n- Absolute URLs come from `context.site`. That is the placeholder `https://example.com` until the domain is set (an existing shortcut).\n\n## Impact on existing code\n- `BaseLayout` gains one `<link>` tag. Pages and tests are otherwise unchanged.\n",
+  "created_at": "2026-12-18T16:30:02.504532+00:00"
+}

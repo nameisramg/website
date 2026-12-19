@@ -1,0 +1,35 @@
+---
+import { formatYears } from "../lib/format";
+import { rowItem, rowSurface } from "../lib/rows";
+
+interface Props {
+  company: string;
+  role: string;
+  start: number;
+  end?: number;
+}
+
+const { company, role, start, end } = Astro.props;
+---
+
+<!--
+  Mobile: company and years on one line, role below.
+  Desktop: company, role and years on one line.
+-->
+<li
+  class:list={[
+    rowItem,
+    rowSurface,
+    "grid grid-cols-[1fr_auto] items-baseline gap-x-gutter-sm gap-y-gutter-xs md:grid-cols-[auto_1fr_auto] md:gap-x-gutter-sm",
+  ]}
+>
+  <span class="col-start-1 row-start-1 text-title-md text-on-surface">
+    {company}
+  </span>
+  <span class="col-span-2 col-start-1 row-start-2 text-body-md text-on-surface-variant md:col-span-1 md:col-start-2 md:row-start-1">
+    {role}
+  </span>
+  <span class="col-start-2 row-start-1 shrink-0 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums md:col-start-3 md:pl-gutter-sm">
+    {formatYears(start, end)}
+  </span>
+</li>

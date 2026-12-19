@@ -1,0 +1,48 @@
+---
+import type { ImageMetadata } from "astro";
+import { rowItem, rowLink, rowSurface, rowTitleHover } from "../lib/rows";
+import ProjectThumb from "./ProjectThumb.astro";
+
+interface Props {
+  href: string;
+  name: string;
+  description: string;
+  downloads: string;
+  thumbnail?: ImageMetadata;
+}
+
+const { href, name, description, downloads, thumbnail } = Astro.props;
+---
+
+<!--
+  Mobile: thumbnail | name ... downloads, with the description on a second line.
+  Desktop: thumbnail | name | description ... downloads, on one line.
+-->
+<li class={rowItem}>
+  <a
+    href={href}
+    class:list={[
+      rowSurface,
+      rowLink,
+      "grid grid-cols-[auto_1fr_auto] items-center gap-x-gutter-md gap-y-gutter-xs md:grid-cols-[auto_auto_1fr_auto] md:items-baseline md:gap-x-gutter-sm",
+    ]}
+  >
+    <span class="col-start-1 row-span-2 row-start-1 self-center md:row-span-1 md:mr-gutter-sm">
+      <ProjectThumb name={name} thumbnail={thumbnail} />
+    </span>
+    <span
+      class:list={[
+        "col-start-2 row-start-1 text-title-md text-on-surface",
+        rowTitleHover,
+      ]}
+    >
+      {name}
+    </span>
+    <span class="col-span-2 col-start-2 row-start-2 text-body-md text-on-surface-variant md:col-span-1 md:col-start-3 md:row-start-1">
+      {description}
+    </span>
+    <span class="col-start-3 row-start-1 shrink-0 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums md:col-start-4 md:pl-gutter-sm">
+      {downloads}
+    </span>
+  </a>
+</li>

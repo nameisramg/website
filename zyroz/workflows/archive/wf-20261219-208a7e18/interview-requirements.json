@@ -1,0 +1,130 @@
+{
+  "workflow_id": "wf-20261219-208a7e18",
+  "step_id": "requirements",
+  "feature_summary": "Site settings, work history and links are mockup placeholders; Ram's resume gives the real name, role, email and work history. The Software section should be hidden for now and turned back on later through the CMS. Posts already have draft: true with a shared getPublishedPosts().",
+  "proposed_design": "Content: site.yaml with the real name, role \"Technical Architect & Lead\", the resume's public email and a new description; work.yaml with 6 rows from the resume (Saama; Wekan as three roles; Quadkast; Contus); placeholder GitHub/X links replaced or removed. Hiding: add draft: true to projects, mirroring posts, through a shared getPublishedProjects() used by the home page, project pages, share images and sitemap; mark all 4 placeholder projects as drafts, so the Software section and every /software page disappear. The CMS work will expose the draft switch. Project page tests run against a test-only fixture or are skipped while no project is published (to decide in design). Phone, street area and education stay off the site.",
+  "topics": [
+    {
+      "id": "edge_case",
+      "label": "Edge Cases",
+      "required": true
+    },
+    {
+      "id": "technical_constraint",
+      "label": "Technical Constraints",
+      "required": true
+    },
+    {
+      "id": "functional_constraint",
+      "label": "Functional Constraints / Limitations",
+      "required": true
+    },
+    {
+      "id": "impact_on_existing",
+      "label": "Impact on Existing Functionality",
+      "required": true
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "required": false
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "required": false
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "required": false
+    }
+  ],
+  "artifact": "requirements_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "To hide Software: give each project a \"draft\" switch, like posts already have, and switch all 4 placeholder projects to draft. The Software section, the project pages and their share images then disappear, and later you add or un-draft a project in the CMS and the section comes back on its own. OK?",
+      "topic": "edge_case",
+      "topics": [
+        "edge_case"
+      ],
+      "asked_at": "2026-12-19T06:49:26.781515+00:00",
+      "answer": "Yes, draft switch: projects get draft like posts; all 4 placeholders become drafts; the CMS turns them back on later.",
+      "answered_at": "2026-12-19T06:49:57.027448+00:00",
+      "outcome": "confirmed"
+    },
+    {
+      "id": "q-2",
+      "question": "Work history: are these six rows right, in particular Contus ending in 2016 (your resume says June 2018, which overlaps Quadkast)? Saama Technologies, Technical Architect & Lead, 2023\u2013Present; Wekan Enterprise Solutions, Technical & Solution Architect (MongoDB Realm), 2020\u20132023; Wekan Enterprise Solutions, Core Architect & Technical Solutions, 2019\u20132020; Wekan Enterprise Solutions, Full Stack Developer, 2018\u20132019; Quadkast Technologies, Co-founder & Full Stack Developer, 2016\u20132018; Contus Interactive, Application Developer, 2014\u20132016.",
+      "topic": "functional_constraint",
+      "topics": [
+        "functional_constraint"
+      ],
+      "asked_at": "2026-12-19T06:49:57.036993+00:00",
+      "answer": "Yes, all correct: the six rows as drafted, Contus 2014\u20132016.",
+      "answered_at": "2026-12-19T06:50:49.951182+00:00",
+      "outcome": "confirmed"
+    },
+    {
+      "id": "q-3",
+      "question": "Public details: show the name as \"Ramachandran Gunasekaran\" (header, page titles, share images), the role \"Technical Architect & Lead\", and the email exactly as on the resume (ramachandrangunasekeran@gmail.com); keep the phone number, street area and education off the site. Remove the placeholder GitHub and X rows (and the X credit on shared links) until you give real profiles. Right?",
+      "topic": "technical_constraint",
+      "topics": [
+        "technical_constraint"
+      ],
+      "asked_at": "2026-12-19T06:50:49.958703+00:00",
+      "answer": "Use \"Ram\" as the name; the rest as listed: role \"Technical Architect & Lead\", the resume email as written, phone/street/education off the site, placeholder GitHub and X rows (and the X credit) removed until real profiles are given.",
+      "answered_at": "2026-12-19T06:51:10.386461+00:00",
+      "outcome": "corrected"
+    },
+    {
+      "id": "q-4",
+      "question": "Two last things. Tests: the checks that look for the placeholder email, the X handle and the Tracekit page get updated, and the project page tests run against a test-only project so they keep guarding the page while every real project is a draft. Writing: the 4 placeholder posts stay as they are in this change (a later CMS edit replaces them). OK with both?",
+      "topic": "impact_on_existing",
+      "topics": [
+        "impact_on_existing",
+        "scope"
+      ],
+      "asked_at": "2026-12-19T06:51:10.398939+00:00",
+      "answer": "Yes, both: tests asserting placeholder email, X handle and Tracekit are updated; project page tests run against a test-only project; the 4 placeholder posts stay published for now. Also (said before this answer): the site role is \"Engineering Manager\", and Saama is two rows: Engineering Manager 2026\u2013Present and Technical Architect & Lead 2023\u20132026.",
+      "answered_at": "2026-12-19T06:56:06.119542+00:00",
+      "outcome": "confirmed"
+    }
+  ],
+  "topic_coverage": {
+    "edge_case": 1,
+    "technical_constraint": 1,
+    "functional_constraint": 1,
+    "impact_on_existing": 1
+  },
+  "drafts": [
+    {
+      "topic": "functional_constraint",
+      "value": "Work rows: Saama Technologies, Technical Architect & Lead, 2023\u2013present; Wekan Enterprise Solutions, Technical & Solution Architect (MongoDB Realm), 2020\u20132023; Wekan Enterprise Solutions, Core Architect & Technical Solutions, 2019\u20132020; Wekan Enterprise Solutions, Full Stack Developer, 2018\u20132019; Quadkast Technologies, Co-founder & Full Stack Developer, 2016\u20132018; Contus Interactive, Application Developer, 2014\u20132016",
+      "source": "resume PDF",
+      "confidence": "inferred"
+    },
+    {
+      "topic": "edge_case",
+      "value": "Hide Software with a per-project draft flag; all 4 placeholders become drafts",
+      "source": "",
+      "confidence": "inferred"
+    },
+    {
+      "topic": "technical_constraint",
+      "value": "Never publish the phone number, street area or education grades",
+      "source": "idea.md: contact is email only",
+      "confidence": "inferred"
+    },
+    {
+      "topic": "impact_on_existing",
+      "value": "Tests that assert placeholder name, email, handles and the Tracekit page change",
+      "source": "tests/*.spec.ts",
+      "confidence": "certain"
+    }
+  ],
+  "started_at": "2026-12-19T06:49:22.375182+00:00"
+}

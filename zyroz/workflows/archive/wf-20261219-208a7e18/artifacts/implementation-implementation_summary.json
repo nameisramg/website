@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-208a7e18",
+  "step_id": "implementation",
+  "artifact_type": "implementation_summary",
+  "content": "# Implementation summary\n\n## Content\n- **`src/data/site.yaml`:** role Engineering Manager, the resume email, a real description, updated 2026-12-19; the placeholder comment is gone.\n- **`src/data/work.yaml`:** the 7 confirmed rows.\n- **`src/data/links.yaml`:** an empty list, with a comment describing the fields.\n\n## Draft switch\n- **`src/content.config.ts`:** projects get `draft` (default false). The loader reads `tests/fixtures/projects` when `TEST_FIXTURES` is set.\n- **`src/lib/projects.ts`** (new): `getPublishedProjects()`.\n- **Callers switched to the helper:** `index.astro`, `software/[slug].astro` and `og/[...slug].png.ts`.\n- **The 4 projects in `src/content/projects/`:** `draft: true`.\n\n## Tests\n- **`playwright.config.ts`:** webServer env `TEST_FIXTURES=1`.\n- **`tests/fixtures/projects/`** (new): copies of the 4 projects, plus `hidden-project.md` (a draft).\n- **`tests/home.spec.ts`:** role, date, 7 work rows, Elsewhere email only, copy email, the mobile row test, and the new \"drafted projects are hidden\" test.\n- **`tests/seo.spec.ts`:** no `twitter:creator`.\n",
+  "created_at": "2026-12-19T07:01:47.670047+00:00"
+}

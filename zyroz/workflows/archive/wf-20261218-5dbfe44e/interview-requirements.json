@@ -1,0 +1,72 @@
+{
+  "workflow_id": "wf-20261218-5dbfe44e",
+  "step_id": "requirements",
+  "feature_summary": "The project page follows the Tracekit mockup:\n- back link and theme toggle\n- title, version badge, tagline\n- Downloads/Stack/License grid\n- GitHub button and copy-install button\n- preview image\n- Overview, Usage (code), Design choices\n- All software / Next footer\n\nOnly Tracekit has detail content in the mockups.",
+  "proposed_design": "Extend the projects schema with optional fields:\n- `version`, `downloadsPeriod` (e.g. \"mo\"), `stack` (list), `license`\n- `repo` (url), `install` (command), `preview` (image)\n- `usage` {code, lang}\n- `highlights` [{title, description}]\n\nThe Markdown body is the Overview.\n\nPage `src/pages/software/[slug].astro`:\n- built with `getStaticPaths` over the projects\n- sections and metadata items hide when empty\n- Next goes to the following project by order, wrapping to the first; it's hidden when there's only one project\n- \"All software\" goes to `/#software`\n\nUsage is highlighted with Astro's built-in Shiki `<Code>`, using light and dark themes that follow the toggle, on the mockup's surface-container-low box.\n\nThe copy-install button shows \"Copied\" for 1.5s. Placeholder detail content is copied from the mockup for Tracekit only.",
+  "topics": [
+    {
+      "id": "edge_case",
+      "label": "Edge Cases",
+      "required": true
+    },
+    {
+      "id": "technical_constraint",
+      "label": "Technical Constraints",
+      "required": true
+    },
+    {
+      "id": "functional_constraint",
+      "label": "Functional Constraints / Limitations",
+      "required": true
+    },
+    {
+      "id": "impact_on_existing",
+      "label": "Impact on Existing Functionality",
+      "required": true
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "required": false
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "required": false
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "required": false
+    }
+  ],
+  "artifact": "requirements_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "Please confirm these project page decisions (or correct any): (1) Projects without detail content (Snapdiff, Pgwire, Cronlint for now) still get a page; any empty section or metadata item is hidden. (2) \"Next\" goes to the next project by order and wraps from the last back to the first. (3) \"All software\" goes to the Software section on the home page. (4) The Usage code gets syntax colors (Astro's built-in Shiki, light and dark) on the mockup's grey box, instead of the mockup's plain text. (5) Downloads show a period like \"1.4M / mo\" here, while home keeps \"1.4M\". (6) The preview image is optional and hidden when missing, since the mockup image can't be reused. (7) Only Tracekit gets the mockup's detail text as placeholder content.",
+      "topic": "edge_case",
+      "topics": [
+        "edge_case",
+        "technical_constraint",
+        "functional_constraint",
+        "impact_on_existing",
+        "design"
+      ],
+      "asked_at": "2026-12-18T15:40:39.017491+00:00",
+      "answer": "Confirmed all seven:\n1. Projects without details get a page, with empty sections and metadata hidden.\n2. Next follows the project order and wraps from last to first.\n3. All software goes to /#software.\n4. The Usage code is highlighted with Shiki, light and dark, on the grey box.\n5. Downloads show \"1.4M / mo\" here and \"1.4M\" on home.\n6. The preview image is optional and hidden when missing.\n7. Only Tracekit gets the mockup detail text as placeholder.",
+      "answered_at": "2026-12-18T15:48:35.387349+00:00",
+      "outcome": "confirmed"
+    }
+  ],
+  "topic_coverage": {
+    "edge_case": 1,
+    "technical_constraint": 1,
+    "functional_constraint": 1,
+    "impact_on_existing": 1
+  },
+  "drafts": [],
+  "started_at": "2026-12-18T15:40:34.134736+00:00"
+}

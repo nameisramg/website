@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-208a7e18",
+  "step_id": "implementation",
+  "artifact_type": "test_results",
+  "content": "# Test results (green)\n\n- **`pnpm test`:** 126 passed, 6 skipped. The skips are the mobile-only tests in the desktop projects, by design.\n- **`pnpm check`:** 0 errors.\n- **Prettier** on astro.config.mjs, src, tests and playwright.config.ts: clean.\n\n## Proving the draft test\nI temporarily changed `getPublishedProjects()` to keep drafts. \"drafted projects are hidden\" then failed, as it should. I restored the file afterwards (git diff empty against the intended code).\n\n## Real build (no TEST_FIXTURES)\n- no `dist/software/` pages, no `dist/og/software/` images, and no `software` URLs in the sitemap\n- the home page has the Work, Writing and Elsewhere sections only, with no `twitter:creator`\n- the build warns that `links` is empty. That's expected while there are no profiles.\n\n## Dev server\nA clean restart shows the real content: 7 work rows, no Software section, Elsewhere with the email only, and no console errors. The first restart after the schema change still showed the drafted projects. A second clean restart showed them hidden, and a separate short-lived dev server also hid them (404 on `/software/tracekit`).\n",
+  "created_at": "2026-12-19T07:01:47.658069+00:00"
+}

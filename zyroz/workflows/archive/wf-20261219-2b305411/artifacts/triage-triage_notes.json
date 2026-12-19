@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-2b305411",
+  "step_id": "triage",
+  "artifact_type": "triage_notes",
+  "content": "# Triage\n\n- **Symptom:** the home page's Elsewhere row, its mailto link and copy button, and the Person data all show `ramachandrangunasekeran@gmail.com`, the resume address.\n- **Correct value:** Ram's public email is `hello@thenameisramg.in` (stated 2026-12-19).\n- **Where it lives:** `src/data/site.yaml` (`email`), plus `tests/home.spec.ts` (2 assertions). Nothing is deployed yet, so no users are affected.\n- **Severity:** low; content correction before launch.\n- **KB:** the 2026-12-19 content decision recorded \"the resume email exactly as written\"; a new decision supersedes that line.\n",
+  "created_at": "2026-12-19T07:16:51.707351+00:00"
+}

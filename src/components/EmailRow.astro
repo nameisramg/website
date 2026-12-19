@@ -1,0 +1,71 @@
+---
+import { rowItem, rowSurface } from "../lib/rows";
+import Icon from "./Icon.astro";
+
+interface Props {
+  email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<li
+  class:list={[
+    rowItem,
+    rowSurface,
+    "flex items-center justify-between gap-gutter-md",
+  ]}
+>
+  <a
+    href={`mailto:${email}`}
+    class="text-body-md text-on-surface transition-colors duration-120 hover:text-primary md:text-body-lg"
+  >
+    Email
+  </a>
+  <div class="flex items-center gap-gutter-sm">
+    <span class="font-mono text-mono-sm text-on-surface-variant">{email}</span>
+    <button
+      id="copy-email"
+      type="button"
+      aria-label="Copy email address"
+      data-email={email}
+      class="group/copy inline-flex items-center justify-center rounded-sm p-gutter-xs text-on-surface-variant transition-colors duration-120 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      <Icon
+        name="content_copy"
+        size={16}
+        class="group-data-copied/copy:hidden"
+      />
+      <Icon
+        name="check"
+        size={16}
+        class="hidden group-data-copied/copy:block"
+      />
+    </button>
+    <span id="copy-email-status" role="status" class="sr-only"></span>
+  </div>
+</li>
+
+<script>
+  const button = document.getElementById("copy-email");
+  const status = document.getElementById("copy-email-status");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  button?.addEventListener("click", async () => {
+    const email = button.dataset.email ?? "";
+    try {
+      // Missing in insecure contexts and some browsers; the mailto link still works then.
+      if (!navigator.clipboard) return;
+      await navigator.clipboard.writeText(email);
+    } catch {
+      return; // Permission denied: leave the icon as it is.
+    }
+    button.toggleAttribute("data-copied", true);
+    if (status) status.textContent = "Email address copied";
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.removeAttribute("data-copied");
+      if (status) status.textContent = "";
+    }, 1500);
+  });
+</script>

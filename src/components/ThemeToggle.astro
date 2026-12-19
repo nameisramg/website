@@ -1,0 +1,37 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Toggle color theme"
+  aria-pressed="false"
+  class="inline-flex size-9 items-center justify-center rounded-md text-on-surface-variant transition-colors duration-120 ease-state-change hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+>
+  <!-- Shows the mode the button switches to: moon in light, sun in dark. -->
+  <Icon name="dark_mode" class="dark:hidden" />
+  <Icon name="light_mode" class="hidden dark:block" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+
+  const sync = () =>
+    toggle?.setAttribute(
+      "aria-pressed",
+      String(root.classList.contains("dark")),
+    );
+  sync();
+
+  toggle?.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    sync();
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage blocked (private mode, strict settings): the theme still changes for this visit.
+    }
+  });
+</script>

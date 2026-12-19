@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-8b0eda69",
+  "step_id": "discovery",
+  "artifact_type": "discovery_notes",
+  "content": "# Discovery: hide the placeholder writing\n\n- **Posts already have `draft`.** `getPublishedPosts()` leaves drafts out of:\n  - the home Writing section, which hides when empty\n  - `/writing/<id>` pages\n  - share images and the sitemap\n  - RSS items\n- **The 4 posts** in `src/content/posts/` are mockup placeholders, all published. Drafting them hides the Writing section.\n- **`/rss.xml` keeps existing** with no items. Every page still advertises it, so feed readers that subscribe get new posts once real ones are published.\n- **Tests:** home (writing rows), post, rss and seo specs use these posts. As decided for projects (decision 2026-12-19), tests should read test-only fixtures under `TEST_FIXTURES`: `tests/fixtures/posts/`.\n- **KB:** the post page decision (drafts), and the 2026-12-19 content decision (draft placeholders, keep them as CMS examples, fixtures for tests).\n",
+  "created_at": "2026-12-19T07:07:37.177843+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-2b305411",
+  "step_id": "root_cause",
+  "artifact_type": "root_cause_analysis",
+  "content": "# Root cause analysis\n\n- **Root cause:** `src/data/site.yaml` `email` holds the resume's Gmail address, set in commit `9730615` (wf-20261219-208a7e18) when no other public address was known.\n- **Evidence:**\n  - `grep` finds the old address only in `site.yaml` and in 2 assertions in `tests/home.spec.ts`.\n  - Every on-page use (the EmailRow link, its text and the copy button) reads `site.data.email`.\n  - The reproduction: 2 tests fail with the old address.\n- **Hypotheses ruled out:** a hard-coded copy elsewhere in components or pages. The grep across src, tests and dist found none.\n- **Why the fix is at the source:** the single field every caller reads is changed. No caller is patched.\n- **Process note:** I changed `site.yaml` before this artifact was saved, in the same turn the root cause was found. The order of evidence was still: reproduction red, then the fix.\n",
+  "created_at": "2026-12-19T07:17:40.925718+00:00"
+}
