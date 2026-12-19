@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-8b0eda69",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "## Commit\n- **Branch:** `chore/bootstrap-site`\n- **Commit:** `bd302f8`, \"feat: hide placeholder writing as drafts; separate test build output (129/129 passing, 6 skipped by design)\"\n- **Left out:**\n  - `.claude/`\n  - the paused deploy workflow's records\n\n## Pull Request\nNo PR. Ram gave the repo `git@github.com:nameisramg/website.git`, but it isn't added as a remote and nothing is pushed: pushing is waiting on his go-ahead.\n",
+  "created_at": "2026-12-19T07:14:28.925226+00:00"
+}
