@@ -91,3 +91,17 @@ test("home writing links resolve", async ({ page }) => {
     expect(res.status(), href).toBe(200);
   }
 });
+
+// The test build reads tests/fixtures/posts, which has one drafted post (the newest).
+test("drafted posts are hidden", async ({ page, request }) => {
+  await page.goto("/");
+  const writing = page.locator('section[aria-labelledby="writing-heading"]');
+  await expect(writing).toBeVisible();
+  await expect(writing).not.toContainText("Hidden Post");
+  expect((await request.get("/writing/hidden-post")).status()).toBe(404);
+  expect((await request.get("/og/writing/hidden-post.png")).status()).toBe(404);
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).not.toContain("hidden-post");
+  const rss = await (await request.get("/rss.xml")).text();
+  expect(rss).not.toContain("hidden-post");
+});

@@ -1,0 +1,44 @@
+{
+  "id": "wf-20261219-8b0eda69",
+  "type": "feature",
+  "title": "Hide the placeholder writing",
+  "description": "Hide the 4 placeholder posts (and so the Writing section, post pages, their share images and RSS items) with the existing post draft switch, and move post tests to test-only fixtures like projects.",
+  "status": "in_progress",
+  "current_step_index": 8,
+  "created_at": "2026-12-19T07:07:30.051936+00:00",
+  "updated_at": "2026-12-19T07:14:03.680579+00:00",
+  "developer_name": "Ram",
+  "developer_email": "thenameisramg@gmail.com",
+  "jira_issue": null,
+  "metadata": {
+    "git": {
+      "base_branch": "main",
+      "first_commit": false
+    },
+    "approvals": [
+      {
+        "step": "design",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-19T07:09:46.017007+00:00"
+      },
+      {
+        "step": "verification",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-19T07:13:22.275163+00:00"
+      },
+      {
+        "step": "code_review",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-19T07:14:03.680570+00:00"
+      }
+    ]
+  },
+  "owner_name": "Ram",
+  "owner_email": "thenameisramg@gmail.com",
+  "branch": "chore/bootstrap-site",
+  "handovers": [],
+  "current_step_id": "ship"
+}

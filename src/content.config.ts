@@ -93,7 +93,13 @@ const projects = defineCollection({
 });
 
 const posts = defineCollection({
-  loader: glob({ pattern: "*.{md,mdx}", base: "src/content/posts" }),
+  // The Playwright build reads test-only posts (TEST_FIXTURES), as for projects.
+  loader: glob({
+    pattern: "*.{md,mdx}",
+    base: process.env.TEST_FIXTURES
+      ? "tests/fixtures/posts"
+      : "src/content/posts",
+  }),
   schema: ({ image }) =>
     z.object({
       seo: seo({ image }),

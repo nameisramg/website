@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-8b0eda69",
+  "step_id": "testing",
+  "artifact_type": "failing_tests",
+  "content": "# Failing tests (red)\n\n- **New test:** \"drafted posts are hidden\" in `tests/post.spec.ts` checks:\n  - the home Writing section shows, but not \"Hidden Post\"\n  - `/writing/hidden-post` and `/og/writing/hidden-post.png` return 404\n  - neither the sitemap nor `/rss.xml` mentions it\n- **New fixtures:** `tests/fixtures/posts/` holds the 4 posts plus `hidden-post.md` (a draft, and the newest date). The posts loader reads them under `TEST_FIXTURES`.\n- **Red, proven:** with `getPublishedPosts()` temporarily keeping drafts, the test fails (\"not.toContainText\" on the Writing section): 1 failed. The filter is restored, with no diff on `src/lib/posts.ts`.\n- **Why no plain red run:** there's nothing to fail before the change. The real posts' drafting only shows in the real build, which task 5 checks directly.\n",
+  "created_at": "2026-12-19T07:10:19.401213+00:00"
+}

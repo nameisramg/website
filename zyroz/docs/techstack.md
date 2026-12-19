@@ -71,7 +71,7 @@ public/images/uploads/          CMS media
 public/CNAME                    custom domain
 .github/workflows/deploy.yml    check, build, test, deploy to Pages
 tests/                          Playwright smoke tests
-tests/fixtures/projects/        test-only projects (TEST_FIXTURES=1)
+tests/fixtures/{projects,posts}/ test-only content (TEST_FIXTURES=1)
 design-reference/               design source, read-only
 ```
 
@@ -81,7 +81,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 
 - CI runs `astro check`, `astro build` and the Playwright smoke tests.
 - The smoke tests load `/`, a project page and a post page in light and dark mode, and check that there are no console errors.
-- The Playwright build sets `TEST_FIXTURES=1`, so projects come from `tests/fixtures/projects/` (published copies of the placeholders plus one draft) instead of `src/content/projects/`. Project page tests therefore don't depend on which real projects are published.
+- The Playwright build sets `TEST_FIXTURES=1`, so projects and posts come from `tests/fixtures/projects/` and `tests/fixtures/posts/` (published copies of the placeholders plus one draft each) instead of `src/content/`. The tests therefore don't depend on which real projects and posts are published. That build writes to `dist-test/` with its own content cache (`node_modules/.astro-test`), so test content never reaches `dist/` or the real cache.
 
 ## Conventions
 
@@ -99,7 +99,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
   - The site URL (custom domain) is set in `astro.config.mjs`.
   - `public/CNAME` holds the domain for GitHub Pages.
 - **CMS locally:** open http://localhost:4321/admin in Chrome or Edge and choose "Work with Local Repository". It edits the files on disk.
-- **Content:** site settings and work history are real (from the owner's resume). Projects are placeholder drafts kept as examples; posts are still placeholders, to be replaced through the CMS.
+- **Content:** site settings and work history are real (from the owner's resume). Projects and posts are placeholder drafts kept as examples, to be replaced through the CMS.
 
 ### Developer commands
 
@@ -109,7 +109,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 | `pnpm build` | Static build into `dist/` |
 | `pnpm preview` | Serve the built site |
 | `pnpm check` | `astro check` (types and content schemas) |
-| `pnpm test` | Builds the site with the test fixtures, serves it with `astro preview --port 4322 --ignore-lock`, and runs the Playwright smoke tests (light, dark, mobile) |
+| `pnpm test` | Builds the site with the test fixtures into `dist-test/`, serves it with `astro preview --port 4322 --ignore-lock`, and runs the Playwright smoke tests (light, dark, mobile) |
 | `pnpm format:check` | Prettier check without writing |
 | `pnpm format` | Prettier |
 

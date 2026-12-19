@@ -55,7 +55,7 @@ test("pages are built as .html files", () => {
     "software/tracekit.html",
     "writing/idempotent-queues.html",
   ]) {
-    expect(existsSync(`dist/${file}`), file).toBe(true);
+    expect(existsSync(`dist-test/${file}`), file).toBe(true);
   }
 });
 

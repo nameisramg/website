@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-8b0eda69",
+  "step_id": "code_review",
+  "artifact_type": "review_summary",
+  "content": "# Code review: hide the placeholder writing\n\n**Scope:** the uncommitted diff since `75716be`:\n- the 4 posts\n- `content.config.ts`, `astro.config.mjs`, `.gitignore`, `.prettierignore`\n- the post fixtures, `post.spec.ts`, `seo.spec.ts`\n- `techstack.md` and the decision record\n\n## Findings\n1. **none (checked)** \u2014 Only `src/lib/posts.ts` reads the posts collection. All 4 callers go through `getPublishedPosts()`.\n2. **none (checked)** \u2014 The test build never reads `src/content/posts` or `src/content/projects`, and it writes only to `dist-test` and its own cache. The real build had no duplicate-slug warnings and no \"hidden-\" files after a test run.\n3. **none (checked)** \u2014 The empty RSS channel is valid (title, description, link), and every page still advertises it.\n4. **none (checked)** \u2014 The draft test fails when the filter is bypassed (proven).\n5. **note** \u2014 The separate test output also protects the coming deploy: CI can run `pnpm test` before or after `pnpm build` without changing what's in `dist/`.\n6. **nit (left)** \u2014 Fixture posts are copies and can drift from the placeholders. That's deliberate, as for projects.\n\n**Result:** `pnpm test` 129 passed, 6 skipped (by design); check 0 errors; Prettier clean.\n\n## Verdict\nReady.\n",
+  "created_at": "2026-12-19T07:13:30.627901+00:00"
+}

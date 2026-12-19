@@ -23,6 +23,7 @@ decision changes.
 - `zyroz/docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md` — Decision: Project page content model and fallbacks
 - `zyroz/docs/decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md` — Decision: RSS feed: summaries, autodiscovery only, links from file names
 - `zyroz/docs/decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md` — Decision: SEO: slash-less canonical URLs and generated share images
+- `zyroz/docs/decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md` — Decision: Placeholder posts hidden as drafts; test builds use their own output and cache
 - `zyroz/docs/decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md` — Decision: Real content from the resume; projects hidden as drafts; tests on fixture projects
 
 @docs/idea.md
@@ -31,6 +32,7 @@ decision changes.
 @docs/decisions/2026-12-18-project-page-content-model-and-fallbacks.md
 @docs/decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md
 @docs/decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md
+@docs/decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md
 @docs/decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md
 
 ## Development workflow

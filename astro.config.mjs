@@ -5,8 +5,17 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
+// The Playwright build (TEST_FIXTURES) gets its own output folder and content cache, so
+// test-only projects and posts never mix with the real site or its cache.
+const testBuild = !!process.env.TEST_FIXTURES;
+
 // https://astro.build/config
 export default defineConfig({
+  ...(testBuild && {
+    outDir: "./dist-test",
+    cacheDir: "./node_modules/.astro-test",
+  }),
+
   // shortcut: placeholder domain, replace with the owner's custom domain before the first deploy.
   site: "https://example.com",
 
