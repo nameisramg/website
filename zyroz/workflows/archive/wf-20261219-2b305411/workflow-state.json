@@ -1,0 +1,49 @@
+{
+  "id": "wf-20261219-2b305411",
+  "type": "bugfix",
+  "title": "Use hello@thenameisramg.in as the site email",
+  "description": "The site shows the resume's Gmail address; Ram's public email is hello@thenameisramg.in. Update site.yaml and the tests that assert the email.",
+  "status": "completed",
+  "current_step_index": 6,
+  "created_at": "2026-12-19T07:16:41.922859+00:00",
+  "updated_at": "2026-12-19T07:18:32.144092+00:00",
+  "developer_name": "Ram",
+  "developer_email": "thenameisramg@gmail.com",
+  "jira_issue": null,
+  "metadata": {
+    "git": {
+      "base_branch": "main",
+      "first_commit": false
+    },
+    "approvals": [
+      {
+        "step": "verification",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-19T07:18:12.071565+00:00"
+      }
+    ],
+    "work_log": {
+      "what_was_done": "The site showed the resume's Gmail address; switched site.yaml's email to Ram's public address hello@thenameisramg.in and updated the two email tests. Recorded a decision superseding the resume-email line.",
+      "tests": "pnpm test: 129 passed, 6 skipped (mobile-only, by design); pnpm check 0 errors",
+      "affected_files": [
+        "src/data/site.yaml \u2014 email hello@thenameisramg.in",
+        "tests/home.spec.ts \u2014 email link and copy tests expect the new address",
+        "zyroz/docs/decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md"
+      ],
+      "changelog": [
+        "Site email is hello@thenameisramg.in"
+      ],
+      "follow_ups": [
+        "Deploy (wf-20261218-d81d2b73, paused at the domain question): ask whether the site lives on thenameisramg.in (the email's domain), bare or www",
+        "Open a PR for chore/bootstrap-site into main once gh is signed in, or on github.com"
+      ]
+    },
+    "completed_at": "2026-12-19T07:18:32.144092+00:00"
+  },
+  "owner_name": "Ram",
+  "owner_email": "thenameisramg@gmail.com",
+  "branch": "chore/bootstrap-site",
+  "handovers": [],
+  "current_step_id": null
+}

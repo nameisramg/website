@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-2b305411",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "## Commit\n- **Branch:** `chore/bootstrap-site`, pushed to `origin` (github.com/nameisramg/website).\n- **Message:** \"fix: use hello@thenameisramg.in as the site email (129/129 passing, 6 skipped by design)\"\n\n## Pull Request\nNone yet: `gh` isn't signed in. Ram can open one for `chore/bootstrap-site` into `main` at https://github.com/nameisramg/website/pull/new/chore/bootstrap-site.\n",
+  "created_at": "2026-12-19T07:18:32.113148+00:00"
+}
