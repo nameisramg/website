@@ -22,7 +22,6 @@ const {
 } = Astro.props;
 // Names the RSS feed for feed readers (see src/pages/rss.xml.ts).
 const siteName = (await getEntry("site", "site"))?.data.name ?? "Site";
-// shortcut: Astro.site is the placeholder domain until astro.config.mjs has the real one.
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const xHandle = (await getEntry("links", "x"))?.data.handle;

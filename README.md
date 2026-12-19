@@ -78,12 +78,48 @@ src/components/     UI components
 src/styles/         global.css: design tokens for light and dark
 src/lib/            helpers (SEO, share images, formatting)
 public/admin/       Sveltia CMS
+public/CNAME        custom domain for GitHub Pages
+.github/workflows/  deploy.yml: check, test, build, deploy to GitHub Pages
 tests/              Playwright smoke tests
 design-reference/   design system and mockups (read-only)
 zyroz/              project docs, knowledge base and workflows
 ```
 
 The scaffold created `src/layouts`, `src/pages/index.astro`, `src/styles` and `tests`. Feature work adds the other folders.
+
+## Deploying
+
+The site is live at https://thenameisramg.in, served by GitHub Pages from this repo.
+
+`.github/workflows/deploy.yml` runs on every push to `main` and on pull requests into `main`:
+type check, the Playwright tests, then the real build. On `main` (or a manual "Run workflow")
+it then deploys `dist/` to GitHub Pages. Pull requests only run the checks. If any step fails,
+nothing is deployed and the previous version stays live.
+
+### One-time setup (repo owner)
+
+1. **Pages source:** in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. **DNS** at the domain registrar for `thenameisramg.in`:
+
+   | Type  | Name  | Value                 |
+   | ----- | ----- | --------------------- |
+   | A     | `@`   | `185.199.108.153`     |
+   | A     | `@`   | `185.199.109.153`     |
+   | A     | `@`   | `185.199.110.153`     |
+   | A     | `@`   | `185.199.111.153`     |
+   | AAAA  | `@`   | `2606:50c0:8000::153` |
+   | AAAA  | `@`   | `2606:50c0:8001::153` |
+   | AAAA  | `@`   | `2606:50c0:8002::153` |
+   | AAAA  | `@`   | `2606:50c0:8003::153` |
+   | CNAME | `www` | `nameisramg.github.io` |
+
+   With the `www` record, GitHub Pages redirects `www.thenameisramg.in` to the bare domain.
+   Remove any other A, AAAA or CNAME records for `@` and `www` (for example a registrar's parking page).
+3. **Custom domain:** in **Settings → Pages**, enter `thenameisramg.in` under **Custom domain** and save.
+   GitHub checks the DNS; this can take from minutes to a day.
+4. **HTTPS:** once the certificate is issued, tick **Enforce HTTPS** on the same page.
+5. **Optional, recommended:** verify the domain in your GitHub account's **Settings → Pages**
+   (a TXT record), so no other account can claim it.
 
 ## Conventions
 

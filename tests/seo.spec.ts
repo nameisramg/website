@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
-const SITE = "https://example.com";
+const SITE = "https://thenameisramg.in";
 const PAGES = [
   { path: "/", canonical: `${SITE}/`, image: "/og/index.png", type: "website" },
   {
@@ -93,6 +93,13 @@ test("share images", async ({ request }) => {
     expect(png.readUInt32BE(16), p.image).toBe(1200);
     expect(png.readUInt32BE(20), p.image).toBe(630);
   }
+});
+
+// GitHub Pages reads the custom domain from public/CNAME (copied to the site root).
+test("custom domain file", async ({ request }) => {
+  const res = await request.get("/CNAME");
+  expect(res.status()).toBe(200);
+  expect((await res.text()).trim()).toBe("thenameisramg.in");
 });
 
 test("robots", async ({ request }) => {
