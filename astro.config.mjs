@@ -16,8 +16,8 @@ export default defineConfig({
     cacheDir: "./node_modules/.astro-test",
   }),
 
-  // shortcut: placeholder domain, replace with the owner's custom domain before the first deploy.
-  site: "https://example.com",
+  // The custom domain; public/CNAME holds the same name for GitHub Pages.
+  site: "https://thenameisramg.in",
 
   // Pages are written as x.html, which GitHub Pages serves at /x with no redirect, so the
   // canonical URL (no trailing slash) matches every internal link.

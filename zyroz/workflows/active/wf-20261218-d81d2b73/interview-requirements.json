@@ -1,0 +1,93 @@
+{
+  "workflow_id": "wf-20261218-d81d2b73",
+  "step_id": "requirements",
+  "feature_summary": "The site builds to static files with slash-less x.html pages. Docs require GitHub Actions to check, build, test and deploy to GitHub Pages on every push to main, on the owner's custom domain via public/CNAME, with HTTPS. Today there's no .github folder, no CNAME, a placeholder site URL (example.com), no git remote and gh isn't signed in.",
+  "proposed_design": "One workflow, .github/workflows/deploy.yml: on push to main (and manual dispatch), set up pnpm 10.24.0 and Node from .nvmrc, install with the frozen lockfile, install Chromium, run pnpm check, pnpm test (which builds), upload dist with actions/upload-pages-artifact and deploy with actions/deploy-pages. Pull requests run the same checks without deploying. public/CNAME and astro.config.mjs site get the real domain. A short README section lists the owner's manual steps: create the public repo, push, Pages source = GitHub Actions, DNS records, custom domain, Enforce HTTPS.",
+  "topics": [
+    {
+      "id": "edge_case",
+      "label": "Edge Cases",
+      "required": true
+    },
+    {
+      "id": "technical_constraint",
+      "label": "Technical Constraints",
+      "required": true
+    },
+    {
+      "id": "functional_constraint",
+      "label": "Functional Constraints / Limitations",
+      "required": true
+    },
+    {
+      "id": "impact_on_existing",
+      "label": "Impact on Existing Functionality",
+      "required": true
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "required": false
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "required": false
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "required": false
+    }
+  ],
+  "artifact": "requirements_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "What's your custom domain, and should the site live on the bare domain (e.g. ram.dev) or on www (www.ram.dev)? If you'd rather not set it yet, I'll keep the example.com placeholder and leave CNAME as a marked follow-up.",
+      "topic": "impact_on_existing",
+      "topics": [
+        "impact_on_existing"
+      ],
+      "asked_at": "2026-12-19T06:40:33.748627+00:00",
+      "answer": "The site lives on the bare domain thenameisramg.in (repo: git@github.com:nameisramg/website.git).",
+      "answered_at": "2026-12-19T07:20:57.862204+00:00",
+      "outcome": "answered"
+    },
+    {
+      "id": "q-2",
+      "question": "When to deploy: every push to main runs the type check, the build and the full test suite, and deploys only if all pass; there's also a manual \"Run workflow\" button. Pull requests (like chore/bootstrap-site into main) run the same checks but never deploy. So the site goes live when you merge the PR. OK?",
+      "topic": "functional_constraint",
+      "topics": [
+        "functional_constraint"
+      ],
+      "asked_at": "2026-12-19T07:21:01.703260+00:00",
+      "answer": "Yes: pushes to main run check, build and full tests and deploy only if all pass, plus a manual run button; pull requests run the same checks without deploying.",
+      "answered_at": "2026-12-19T07:21:44.980123+00:00",
+      "outcome": "confirmed"
+    },
+    {
+      "id": "q-3",
+      "question": "Last one, my defaults for the setup: (1) CI uses Node from .nvmrc and the pinned pnpm, installs with the locked dependency versions, and caches pnpm and Playwright's Chromium. (2) www.thenameisramg.in redirects to thenameisramg.in, which GitHub Pages does automatically once you add a www CNAME record. (3) If a deploy fails, the previous version stays live. (4) I'll put the one-time steps only you can do (Pages settings, DNS records, Enforce HTTPS) in the README. OK?",
+      "topic": "technical_constraint",
+      "topics": [
+        "technical_constraint",
+        "edge_case"
+      ],
+      "asked_at": "2026-12-19T07:21:44.989868+00:00",
+      "answer": "Yes, all four: CI uses .nvmrc Node, pinned pnpm, frozen lockfile, caches pnpm and Chromium; www redirects to the bare domain via a www CNAME record; a failed deploy leaves the previous version live; the owner's one-time steps go in the README. Also: no repo rename needed (custom domain serves at the root).",
+      "answered_at": "2026-12-19T07:22:26.331683+00:00",
+      "outcome": "confirmed"
+    }
+  ],
+  "topic_coverage": {
+    "edge_case": 1,
+    "technical_constraint": 1,
+    "functional_constraint": 1,
+    "impact_on_existing": 1
+  },
+  "drafts": [],
+  "started_at": "2026-12-19T06:40:29.245588+00:00"
+}
