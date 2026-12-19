@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-2b305411",
+  "step_id": "reproduction",
+  "artifact_type": "reproduction_case",
+  "content": "# Reproduction\n\n`tests/home.spec.ts` now expects `hello@thenameisramg.in` in \"elsewhere shows the email only\" (mailto) and \"copy email\" (clipboard).\n\n`pnpm exec playwright test tests/home.spec.ts --project light`: 2 failed, 9 passed. Both failures read the old Gmail address from site.yaml.\n",
+  "created_at": "2026-12-19T07:17:13.648750+00:00"
+}

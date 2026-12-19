@@ -100,7 +100,7 @@ test("elsewhere shows the email only", async ({ page }) => {
   await expect(section.getByRole("link")).toHaveCount(1);
   await expect(section.getByRole("link", { name: "Email" })).toHaveAttribute(
     "href",
-    "mailto:ramachandrangunasekeran@gmail.com",
+    "mailto:hello@thenameisramg.in",
   );
 });
 
@@ -110,7 +110,7 @@ test("copy email", async ({ page, context }) => {
   await button.click();
   await expect(button).toHaveAttribute("data-copied", "");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "ramachandrangunasekeran@gmail.com",
+    "hello@thenameisramg.in",
   );
 });
 

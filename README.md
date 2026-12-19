@@ -98,7 +98,7 @@ The scaffold created `src/layouts`, `src/pages/index.astro`, `src/styles` and `t
 This project is developed with [Zyroz](https://github.com/zyrozHQ/zyroz), which guides AI coding
 assistants (Claude Code, Codex, Cursor, Cline, ...) through gated development workflows.
 
-- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`). Every AI session reads
+- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`). Every AI session reads
   them in full; update them when a decision changes.
 - **Get set up:** install Zyroz and connect your AI client once per machine (see the Zyroz
   README), then open an AI session in this folder. Zyroz greets you in the assistant's first reply.
