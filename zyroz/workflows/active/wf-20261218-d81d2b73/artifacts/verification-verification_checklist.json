@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-d81d2b73",
+  "step_id": "verification",
+  "artifact_type": "verification_checklist",
+  "content": "# Verification: GitHub Pages deploy\n\n## Checklist\n- [x] Local: 132 passed, 6 skipped. `dist/CNAME` and the canonical URLs use thenameisramg.in.\n- [x] PR #2's workflow run passed: the build job succeeded, and the deploy job was skipped because it was a PR.\n- [x] Ram set the Pages source to GitHub Actions.\n- [x] Ram updated the DNS at GoDaddy. Six resolvers return GitHub's 4 A records, 4 AAAA records, and `www` CNAME `nameisramg.github.io`.\n- [x] After merging PR #2: the `main` run passed both build and deploy, and the site is served by GitHub (`Server: GitHub.com`, title \"Ram \u2014 Engineering Manager\").\n- [x] GitHub's domain check passes for both the bare domain and `www`. The certificate was approved for both names and expires 2027-03-19.\n- [x] Ram enforced HTTPS (`https_enforced: true`). https://thenameisramg.in returns 200, and https://www.thenameisramg.in returns 301 to `https://thenameisramg.in/`.\n- [ ] http:// still returned 200 right after HTTPS was enforced. GitHub's edge cache usually starts redirecting within minutes; recheck later.\n\n## Problems found and fixed\n- GitHub's check kept failing (\"NotServedByPagesError\") while resolvers still held cached GoDaddy records. It cleared once those expired and Ram re-saved the domain. No code change was needed.\n\n## Decisions needed\nNone.\n\nRam approved: \"looks good\".\n",
+  "created_at": "2026-12-19T08:48:30.855457+00:00"
+}

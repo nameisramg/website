@@ -30,3 +30,17 @@ Red: 12 failing as intended.
 *Completed at: 2026-12-19T07:25:38.477379+00:00*
 
 Deploy workflow, CNAME, domain and README done: 132 passed locally.
+
+## Step 6: Live Verification
+*Completed at: 2026-12-19T08:48:30.872727+00:00*
+
+*Approved by: Ram*
+
+Live: deploy ran on main, DNS and GitHub domain check pass, certificate approved, HTTPS enforced.
+
+## Step 7: Code Review
+*Completed at: 2026-12-19T08:49:03.406505+00:00*
+
+*Approved by: Ram*
+
+Code review approved: no blocking issues; two nits kept.

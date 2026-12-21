@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-d81d2b73",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "# Pull request\n\n## Commit\ndb3889a: \"feat: deploy to GitHub Pages on thenameisramg.in (132/132 passing, 6 skipped by design)\". It was made on `chore/github-pages-deploy`, a fresh branch from `main` after PR #1 merged. The workflow record still names its first branch, `chore/bootstrap-site`, which was merged as PR #1.\n\n## Pull request\n- **PR:** https://github.com/nameisramg/website/pull/2, `chore/github-pages-deploy` into `main`\n- **CI:** the Deploy workflow passed on the pull request, which runs build only. After Ram merged it (784c395), the run on `main` passed build and deploy.\n- **Status:** merged by Ram. The site is live at https://thenameisramg.in with HTTPS enforced.\n",
+  "created_at": "2026-12-19T08:49:21.665064+00:00"
+}
