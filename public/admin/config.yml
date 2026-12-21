@@ -1,0 +1,214 @@
+# Sveltia CMS (https://sveltiacms.app). Field names must match src/content.config.ts;
+# tests/admin.spec.ts checks the project and post fields.
+backend:
+  name: github
+  repo: nameisramg/website
+  branch: main
+
+site_url: https://thenameisramg.in
+
+# Default media folder; projects and posts keep their images next to the content instead.
+media_folder: /public/images/uploads
+public_folder: /images/uploads
+
+output:
+  # Astro's schema rejects empty strings for optional fields, so leave them out.
+  omit_empty_optional_fields: true
+
+singletons:
+  - name: site
+    label: Site settings
+    file: src/data/site.yaml
+    fields:
+      - name: site
+        label: Site
+        widget: object
+        fields:
+          - { name: name, label: Name }
+          - { name: role, label: Role }
+          - { name: email, label: Public email }
+          - name: description
+            label: Description
+            widget: text
+            required: false
+            hint: The home page's search and share description.
+          - name: updated
+            label: Last updated
+            widget: datetime
+            type: date
+            picker_utc: true
+          - name: analyticsToken
+            label: Cloudflare Web Analytics token
+            required: false
+            hint: Public site token. Leave empty to turn analytics off.
+
+  - name: work
+    label: Work history
+    file: src/data/work.yaml
+    fields:
+      - name: items
+        label: Roles
+        widget: list
+        root: true
+        summary: "{{company}} · {{role}}"
+        fields:
+          - name: id
+            label: ID
+            hint: Short unique name, e.g. saama-em
+            pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and dashes"]
+          - { name: company, label: Company }
+          - { name: role, label: Role }
+          - { name: start, label: Start year, widget: number, value_type: int }
+          - name: end
+            label: End year
+            widget: number
+            value_type: int
+            required: false
+            hint: Leave empty for "Present".
+          - name: order
+            label: Order
+            widget: number
+            value_type: int
+            hint: 1 is shown first.
+
+  - name: links
+    label: Links (Elsewhere)
+    file: src/data/links.yaml
+    fields:
+      - name: items
+        label: Profiles
+        widget: list
+        root: true
+        summary: "{{label}} · {{handle}}"
+        fields:
+          - name: id
+            label: ID
+            hint: Short unique name, e.g. github. Use "x" for X, which also sets the share card's creator.
+            pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and dashes"]
+          - { name: label, label: Label, hint: "e.g. GitHub" }
+          - { name: handle, label: Handle, hint: "e.g. @nameisramg" }
+          - { name: url, label: URL }
+          - { name: order, label: Order, widget: number, value_type: int }
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: name
+    summary: "{{name}}{{draft | ternary(' (draft)', '')}}"
+    sortable_fields: [order, name]
+    media_folder: images
+    public_folder: ./images
+    fields:
+      - { name: name, label: Name }
+      - { name: description, label: One-line description }
+      - {
+          name: downloads,
+          label: Downloads,
+          hint: 'Display label, e.g. "1.4M"',
+        }
+      - {
+          name: order,
+          label: Order on the home page,
+          widget: number,
+          value_type: int,
+        }
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        hint: Drafts are not published.
+      - { name: placeholder, widget: hidden, default: false }
+      - { name: version, label: Version, required: false, hint: "e.g. v2.4.1" }
+      - name: downloadsPeriod
+        label: Downloads period
+        required: false
+        hint: 'Shown after the downloads on the project page, e.g. "/ mo"'
+      - name: stack
+        label: Stack
+        widget: list
+        required: false
+        hint: Comma-separated, e.g. TypeScript, Rust
+      - { name: license, label: License, required: false, hint: "e.g. MIT" }
+      - { name: repo, label: Repository URL, required: false }
+      - { name: install, label: Install command, required: false }
+      - name: usage
+        label: Usage example
+        widget: code
+        required: false
+        default_language: ts
+      - name: highlights
+        label: Design choices
+        widget: list
+        required: false
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+      - { name: thumbnail, label: Thumbnail, widget: image, required: false }
+      - { name: preview, label: Preview image, widget: image, required: false }
+      - name: previewAlt
+        label: Preview image description
+        required: false
+        hint: Required when there is a preview image.
+      - name: seo
+        label: SEO
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: title, label: Title, required: false }
+          - {
+              name: description,
+              label: Description,
+              widget: text,
+              required: false,
+            }
+          - { name: image, label: Share image, widget: image, required: false }
+      - { name: body, label: Overview, widget: markdown, required: false }
+
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    sortable_fields: [date, title]
+    media_folder: images
+    public_folder: ./images
+    fields:
+      - { name: title, label: Title }
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        picker_utc: true
+        default: "{{now}}"
+      - { name: description, label: Description, widget: text }
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        hint: Drafts are not published.
+      - { name: placeholder, widget: hidden, default: false }
+      - name: seo
+        label: SEO
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: title, label: Title, required: false }
+          - {
+              name: description,
+              label: Description,
+              widget: text,
+              required: false,
+            }
+          - { name: image, label: Share image, widget: image, required: false }
+      - { name: body, label: Body, widget: markdown }

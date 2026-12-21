@@ -78,7 +78,7 @@ src/layouts/        BaseLayout: head, SEO, theme script
 src/components/     UI components
 src/styles/         global.css: design tokens for light and dark
 src/lib/            helpers (SEO, share images, formatting)
-public/admin/       Sveltia CMS
+public/admin/       Sveltia CMS: index.html and config.yml
 public/CNAME        custom domain for GitHub Pages
 .github/workflows/  deploy.yml: check, test, build, deploy to GitHub Pages
 tests/              Playwright smoke tests
@@ -122,6 +122,34 @@ nothing is deployed and the previous version stays live.
 5. **Optional, recommended:** verify the domain in your GitHub account's **Settings → Pages**
    (a TXT record), so no other account can claim it.
 
+## Editing content (CMS)
+
+[Sveltia CMS](https://sveltiacms.app) at https://thenameisramg.in/admin/ edits the site settings
+(including the analytics token), work history, links, projects and posts. Each save is a commit
+to `main`, so the Deploy workflow publishes it in about 2 minutes. New projects and posts start as
+drafts; switch **Draft** off to publish one. Images uploaded for a project or post are stored next
+to it (`src/content/projects/images/`, `src/content/posts/images/`) so the build optimizes them.
+Posts made in the CMS are Markdown; MDX posts are written by hand.
+
+### Signing in
+
+1. On GitHub, open **Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+   Generate new token**.
+2. **Repository access:** _Only select repositories_ → `nameisramg/website`.
+3. **Permissions → Repository permissions → Contents:** _Read and write_. Nothing else.
+4. Choose an expiry, generate the token and copy it.
+5. Open https://thenameisramg.in/admin/, choose **Sign In Using Access Token** and paste it.
+   The token stays in that browser only. When it expires, generate a new one the same way.
+
+### Editing locally
+
+Run `pnpm dev`, open http://localhost:4321/admin/index.html in Chrome or Edge, choose
+**Work with Local Repository** and select this folder. Edits are written to the files on disk;
+commit them yourself.
+
+The CMS settings are in `public/admin/config.yml`. Field names must match
+`src/content.config.ts`; `tests/admin.spec.ts` checks the project and post fields.
+
 ## Conventions
 
 - **Names:** kebab-case for file names and URL slugs; PascalCase for components.
@@ -135,7 +163,7 @@ nothing is deployed and the previous version stays live.
 This project is developed with [Zyroz](https://github.com/zyrozHQ/zyroz), which guides AI coding
 assistants (Claude Code, Codex, Cursor, Cline, ...) through gated development workflows.
 
-- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`, `decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md`). Every AI session reads
+- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`, `decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md`, `decisions/2026-12-21-sveltia-cms-publish-on-save-fine-grained-token-images-beside.md`). Every AI session reads
   them in full; update them when a decision changes.
 - **Get set up:** install Zyroz and connect your AI client once per machine (see the Zyroz
   README), then open an AI session in this folder. Zyroz greets you in the assistant's first reply.
