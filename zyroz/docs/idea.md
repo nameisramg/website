@@ -41,13 +41,15 @@ It exists to promote his open-source projects, publish his writing and build a p
    - Auto-generated share images for each page
 7. **RSS feed** for posts.
 8. **Hosting** on GitHub Pages on the owner's custom domain. It is free.
+9. **Analytics**: Cloudflare Web Analytics, which is free and uses no cookies, so no cookie banner is needed. It counts visits, pages, referrers and Core Web Vitals, on the deployed site only.
 
 ## Out of scope for version 1
 - Any mention of or link to Zyroz
 - Downloadable resume
 - Contact form (email link only)
 - Pages listing all projects or all posts
-- Comments, analytics and search
+- Comments and search
+- Cookie-based or other analytics tools
 - Any paid service or server
 
 ## Done when

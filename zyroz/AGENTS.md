@@ -26,6 +26,7 @@ decision changes.
 - `zyroz/docs/decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md` — Decision: Placeholder posts hidden as drafts; test builds use their own output and cache
 - `zyroz/docs/decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md` — Decision: Public email is hello@thenameisramg.in
 - `zyroz/docs/decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md` — Decision: Real content from the resume; projects hidden as drafts; tests on fixture projects
+- `zyroz/docs/decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md` — Decision: Cookieless Cloudflare Web Analytics on the deployed site only
 
 @docs/idea.md
 @docs/techstack.md
@@ -36,6 +37,7 @@ decision changes.
 @docs/decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md
 @docs/decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md
 @docs/decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md
+@docs/decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md
 
 ## Development workflow
 All development work is managed through Zyroz workflows:

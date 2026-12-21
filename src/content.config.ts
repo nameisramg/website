@@ -21,6 +21,9 @@ const site = defineCollection({
     description: z.string().optional(),
     // Shown in the header as "last updated".
     updated: z.coerce.date(),
+    // Cloudflare Web Analytics site token: public by design (it is in every page's HTML).
+    // Without one, no analytics script is added.
+    analyticsToken: z.string().optional(),
   }),
 });
 

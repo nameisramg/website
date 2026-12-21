@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "testing",
+  "artifact_type": "failing_tests",
+  "content": "# Failing tests (red)\n\n**New test:** `tests/seo.spec.ts` \u203a \"no analytics in the test build\". For every page in PAGES, it expects no `script[src*=\"cloudflareinsights\"]`.\n\n**How it was made red:**\n- The token was added to `site.yaml` and the schema.\n- The beacon was added to BaseLayout, guarded only by `import.meta.env.PROD`, without the `TEST_FIXTURES` check.\n- The test build is a production build, so it got the beacon.\n\n**Result:** `pnpm test` gave 3 failed (the new test in light, dark and mobile), 132 passed, 6 skipped.\n\nThis proves the test catches a beacon in the test build. The green step adds the `TEST_FIXTURES` guard.\n",
+  "created_at": "2026-12-21T04:36:12.216376+00:00"
+}

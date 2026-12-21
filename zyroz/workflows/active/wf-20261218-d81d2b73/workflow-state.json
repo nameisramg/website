@@ -4,9 +4,9 @@
   "title": "GitHub Pages deploy",
   "description": "A GitHub Actions workflow that checks, builds, tests and deploys the site to GitHub Pages on every push to main, plus the custom domain (public/CNAME, site URL) and the DNS and Pages setup steps documented for the owner.",
   "status": "in_progress",
-  "current_step_index": 6,
+  "current_step_index": 8,
   "created_at": "2026-12-18T16:58:27.862652+00:00",
-  "updated_at": "2026-12-19T07:25:38.477436+00:00",
+  "updated_at": "2026-12-19T08:49:03.406684+00:00",
   "developer_name": "Ram",
   "developer_email": "thenameisramg@gmail.com",
   "jira_issue": null,
@@ -21,6 +21,18 @@
         "approved_by": "Ram",
         "developer": "thenameisramg@gmail.com",
         "at": "2026-12-19T07:23:54.230914+00:00"
+      },
+      {
+        "step": "verification",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-19T08:48:30.872812+00:00"
+      },
+      {
+        "step": "code_review",
+        "approved_by": "Ram",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-19T08:49:03.406675+00:00"
       }
     ]
   },
@@ -28,5 +40,5 @@
   "owner_email": "thenameisramg@gmail.com",
   "branch": "chore/bootstrap-site",
   "handovers": [],
-  "current_step_id": "verification"
+  "current_step_id": "ship"
 }

@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "implementation",
+  "artifact_type": "test_results",
+  "content": "# Test results (green)\n\n- **`pnpm check`:** 0 errors, 0 warnings, 0 hints.\n- **`pnpm test`:** 135 passed, 6 skipped (the mobile-only tests, by design). The new \"no analytics in the test build\" test passes in light, dark and mobile; it failed 3 times in red.\n- **`pnpm build`** (the real site): `dist/index.html` has `<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon=\"{&quot;token&quot;:&quot;39bf7f91d0464473a0d89dfc86bb58df&quot;}\">`. It is the only page while projects and posts are drafts.\n- **`dist-test/`:** 0 files contain `cloudflareinsights`.\n- **Dev server** (http://localhost:4321/): 0 beacon scripts, and `document.cookie` is empty.\n- **Prettier check** on src, tests, the README and the config: clean, after formatting 2 files.\n",
+  "created_at": "2026-12-21T04:37:37.271396+00:00"
+}

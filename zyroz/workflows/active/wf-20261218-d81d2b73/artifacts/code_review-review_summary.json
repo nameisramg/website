@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261218-d81d2b73",
+  "step_id": "code_review",
+  "artifact_type": "review_summary",
+  "content": "# Code review: GitHub Pages deploy (merged as PR #2, db3889a)\n\n## Scope\n- `.github/workflows/deploy.yml`\n- `public/CNAME`\n- `astro.config.mjs` (the site URL)\n- `src/layouts/BaseLayout.astro` (a comment removed)\n- `tests/seo.spec.ts` (the domain, plus a CNAME test)\n- the README's Deploying section\n\n## Findings\n- **Correctness:** pull requests never upload or deploy. The deploy job needs `build`, so a failure in check, test or build deploys nothing. Least privilege holds: `contents: read` at the top level, and `pages`/`id-token` write only on the deploy job. `cancel-in-progress: false` avoids half-finished deploys.\n- **Test isolation:** `pnpm test` writes `dist-test/` and `pnpm build` writes `dist/`. Only `dist` is uploaded, so fixture content can't ship. The live site confirms it.\n- **Nit, kept:** the concurrency group is per ref. Only `main` deploys, so deploys are serial anyway.\n- **Nit, kept:** actions are pinned to major tags, not SHAs. This is fine for a personal repo; revisit if the repo gets collaborators.\n\n## Verdict\nApproved by Ram. There are no blocking issues, and CI passed on GitHub for both the pull request run and the `main` run.\n",
+  "created_at": "2026-12-19T08:49:03.394433+00:00"
+}

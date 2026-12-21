@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "requirements",
+  "artifact_type": "requirements_doc",
+  "content": "# Requirements: Cloudflare Web Analytics\n\n- **R1:** every page of the deployed site loads Cloudflare's beacon (`https://static.cloudflareinsights.com/beacon.min.js`, `type=\"module\"`) with `data-cf-beacon='{\"token\":\"39bf7f91d0464473a0d89dfc86bb58df\"}'`.\n- **R2:** the token lives in `src/data/site.yaml` as an optional field. It's public by design, and the CMS can edit it later. With no token, there's no script.\n- **R3:** the beacon is never loaded by the dev server or the Playwright test build (`TEST_FIXTURES`).\n- **R4:** no cookie banner. The beacon sets no cookies or browser storage.\n- **R5:** `idea.md` moves cookieless Cloudflare Web Analytics into v1 (it was out of scope), and `techstack.md` lists it and removes Analytics from \"Not used\". A decision is recorded.\n- **Out of scope:** custom events, a privacy page, and other analytics tools.\n",
+  "created_at": "2026-12-19T07:59:55.855045+00:00"
+}

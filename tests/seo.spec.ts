@@ -102,6 +102,16 @@ test("custom domain file", async ({ request }) => {
   expect((await res.text()).trim()).toBe("thenameisramg.in");
 });
 
+// The Cloudflare beacon is only in the deployed build, so tests never count as visits.
+test("no analytics in the test build", async ({ page }) => {
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    await expect(page.locator('script[src*="cloudflareinsights"]')).toHaveCount(
+      0,
+    );
+  }
+});
+
 test("robots", async ({ request }) => {
   const body = await (await request.get("/robots.txt")).text();
   expect(body).toContain("Disallow: /admin");

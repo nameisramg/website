@@ -36,6 +36,9 @@ The site is static, has no server and costs nothing to run.
   - The CMS has SEO fields: title, description and share image.
 - **Share images:** generated at build time with Satori and resvg, in the design system's style.
 - **Feed:** an RSS feed of posts via `@astrojs/rss`.
+- **Analytics:** Cloudflare Web Analytics, using its JavaScript beacon with no cookies or browser storage. DNS stays at the registrar.
+  - The site token is `analyticsToken` in `src/data/site.yaml`. It is public by design; with no token, no script is added.
+  - BaseLayout adds the beacon only in a production build without `TEST_FIXTURES`, so the dev server and the Playwright build never count visits.
 - **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`.
   - The owner's custom domain is configured in the Pages settings, with A, AAAA and CNAME records at the registrar.
   - HTTPS is enforced.
@@ -117,5 +120,5 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 
 - A database
 - Visitor accounts
-- Analytics
+- Cookie-based analytics
 - Any paid service or server
