@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261221-dc00d00f",
+  "step_id": "implementation",
+  "artifact_type": "test_results",
+  "content": "# Test results (green)\n\n- **`pnpm test`:** 147 passed, 6 skipped (mobile-only, by design).\n- **`pnpm check`:** 0 errors.\n- **`pnpm build`:** OK. The \"base directory does not exist\" warnings for posts and projects are gone.\n- **The workflow parsed as YAML:**\n  - `on` is `{workflow_dispatch}` only.\n  - The deploy job and the upload step have no `if` left.\n- **Prettier:** clean.\n- **Not yet run:** a manual Deploy run on GitHub. That happens after the merge, when Ram starts it.\n",
+  "created_at": "2026-12-21T05:01:59.027811+00:00"
+}

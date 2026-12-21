@@ -27,6 +27,7 @@ decision changes.
 - `zyroz/docs/decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md` — Decision: Public email is hello@thenameisramg.in
 - `zyroz/docs/decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md` — Decision: Real content from the resume; projects hidden as drafts; tests on fixture projects
 - `zyroz/docs/decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md` — Decision: Cookieless Cloudflare Web Analytics on the deployed site only
+- `zyroz/docs/decisions/2026-12-21-deploys-run-only-by-hand-placeholder-content-removed.md` — Decision: Deploys run only by hand; placeholder content removed
 - `zyroz/docs/decisions/2026-12-21-sveltia-cms-publish-on-save-fine-grained-token-images-beside.md` — Decision: Sveltia CMS: publish on save, fine-grained token, images beside content
 
 @docs/idea.md
@@ -39,6 +40,7 @@ decision changes.
 @docs/decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md
 @docs/decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md
 @docs/decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md
+@docs/decisions/2026-12-21-deploys-run-only-by-hand-placeholder-content-removed.md
 @docs/decisions/2026-12-21-sveltia-cms-publish-on-save-fine-grained-token-images-beside.md
 
 ## Development workflow

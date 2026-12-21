@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261221-dc00d00f",
+  "step_id": "implementation",
+  "artifact_type": "implementation_summary",
+  "content": "# Implementation summary\n\n- **`.github/workflows/deploy.yml`:**\n  - The only trigger is `workflow_dispatch`.\n  - The header says how to run it.\n  - The two `pull_request` guards are removed.\n- **`tests/deploy.spec.ts`:** a new test checks that the workflow is manual-only and that check, test and build run before deploy.\n- **`src/content/projects/.gitkeep` and `src/content/posts/.gitkeep`:** keep the folders the CMS writes to.\n- **README:**\n  - The Deploying section covers manual runs, the `gh` command, and running the checks locally before merging.\n  - The CMS section says saves go live on the next Deploy run.\n- **`techstack.md`:** Hosting, CMS, Testing, the layout and Content are updated.\n- **Decision record:** \"Deploys run only by hand; placeholder content removed\".\n",
+  "created_at": "2026-12-21T05:01:59.033189+00:00"
+}

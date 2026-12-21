@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261221-dc00d00f",
+  "step_id": "testing",
+  "artifact_type": "failing_tests",
+  "content": "# Failing tests (red)\n\n- **New test:** `tests/deploy.spec.ts` \u203a \"deploy workflow runs only by hand\". It failed in light, dark and mobile against the old workflow, which still had push and pull_request triggers.\n- **Also failing on main:** `tests/admin.spec.ts` \u203a \"CMS config points at real content\", 3 times. Ram's CMS deletions removed every project and post, and Git dropped the empty `src/content/projects` and `src/content/posts` folders. This also failed the main Deploy run after PR #4 (run 50731290746), so /admin never went live.\n- **Run result:** 6 failed, 141 passed.\n",
+  "created_at": "2026-12-21T05:01:59.004294+00:00"
+}
