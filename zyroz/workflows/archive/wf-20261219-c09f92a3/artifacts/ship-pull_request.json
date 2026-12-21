@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "# Pull request\n\n## Commit\n- **4a2a303:** \"feat: add cookieless Cloudflare Web Analytics (135/135 passing, 6 skipped by design)\", on `feature/cloudflare-web-analytics`.\n- **Files:**\n  - src/content.config.ts, src/data/site.yaml, src/layouts/BaseLayout.astro\n  - tests/seo.spec.ts, README.md\n  - zyroz/docs/idea.md, zyroz/docs/techstack.md, the decision record\n  - the regenerated agent files (CLAUDE.md, AGENTS.md, .clinerules, .cursor/rules/zyroz.mdc, zyroz/AGENTS.md)\n  - this workflow's records\n- **c3360d5:** a separate commit with the deploy workflow's (wf-20261218-d81d2b73) verification and review records.\n\n## Pull Request\nhttps://github.com/nameisramg/website/pull/3, into `main`.\n",
+  "created_at": "2026-12-21T04:39:02.348429+00:00"
+}
