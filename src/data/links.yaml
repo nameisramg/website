@@ -1,2 +1,5 @@
-# Profiles shown under Elsewhere: id, label, handle, url, order. None yet.
-[]
+- id: x
+  label: X
+  handle: '@nameisramg'
+  url: https://x.com/nameisramg
+  order: 1
