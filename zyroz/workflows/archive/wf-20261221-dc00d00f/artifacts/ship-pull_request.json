@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261221-dc00d00f",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "# Pull request\n\n## Commit\n033806d, \"feat: run the Deploy workflow only by hand (147/147 passing, 6 skipped by design)\", on `feature/manual-only-deploys`.\n\nFiles:\n- deploy.yml\n- tests/deploy.spec.ts\n- the two `.gitkeep` files\n- README.md and techstack.md\n- the decision record\n- the regenerated agent files\n- this workflow's records\n\n## Pull Request\nhttps://github.com/nameisramg/website/pull/5, into `main`.\n",
+  "created_at": "2026-12-21T05:02:56.179838+00:00"
+}

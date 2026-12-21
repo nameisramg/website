@@ -92,10 +92,17 @@ The scaffold created `src/layouts`, `src/pages/index.astro`, `src/styles` and `t
 
 The site is live at https://thenameisramg.in, served by GitHub Pages from this repo.
 
-`.github/workflows/deploy.yml` runs on every push to `main` and on pull requests into `main`:
-type check, the Playwright tests, then the real build. On `main` (or a manual "Run workflow")
-it then deploys `dist/` to GitHub Pages. Pull requests only run the checks. If any step fails,
-nothing is deployed and the previous version stays live.
+`.github/workflows/deploy.yml` runs only when started by hand, so merges and CMS saves reach
+`main` but not the live site until you run it. To publish, open **Actions → Deploy → Run workflow**
+on GitHub and keep the branch as `main`, or run:
+
+```bash
+gh workflow run deploy.yml --repo nameisramg/website --ref main
+```
+
+A run type-checks, runs the Playwright tests and builds the real site, then deploys `dist/` to
+GitHub Pages. If any step fails, nothing is deployed and the previous version stays live. Nothing
+runs on pull requests, so run `pnpm check` and `pnpm test` locally before merging.
 
 ### One-time setup (repo owner)
 
@@ -126,7 +133,7 @@ nothing is deployed and the previous version stays live.
 
 [Sveltia CMS](https://sveltiacms.app) at https://thenameisramg.in/admin/ edits the site settings
 (including the analytics token), work history, links, projects and posts. Each save is a commit
-to `main`, so the Deploy workflow publishes it in about 2 minutes. New projects and posts start as
+to `main`; it goes live the next time you run the Deploy workflow (see Deploying). New projects and posts start as
 drafts; switch **Draft** off to publish one. Images uploaded for a project or post are stored next
 to it (`src/content/projects/images/`, `src/content/posts/images/`) so the build optimizes them.
 Posts made in the CMS are Markdown; MDX posts are written by hand.
@@ -163,7 +170,7 @@ The CMS settings are in `public/admin/config.yml`. Field names must match
 This project is developed with [Zyroz](https://github.com/zyrozHQ/zyroz), which guides AI coding
 assistants (Claude Code, Codex, Cursor, Cline, ...) through gated development workflows.
 
-- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`, `decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md`, `decisions/2026-12-21-sveltia-cms-publish-on-save-fine-grained-token-images-beside.md`). Every AI session reads
+- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`, `decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md`, `decisions/2026-12-21-deploys-run-only-by-hand-placeholder-content-removed.md`, `decisions/2026-12-21-sveltia-cms-publish-on-save-fine-grained-token-images-beside.md`). Every AI session reads
   them in full; update them when a decision changes.
 - **Get set up:** install Zyroz and connect your AI client once per machine (see the Zyroz
   README), then open an AI session in this folder. Zyroz greets you in the assistant's first reply.

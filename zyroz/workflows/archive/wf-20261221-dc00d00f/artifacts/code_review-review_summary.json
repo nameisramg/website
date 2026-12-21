@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261221-dc00d00f",
+  "step_id": "code_review",
+  "artifact_type": "review_summary",
+  "content": "# Code review: manual-only deploys\n\n## Findings\n- **Triggers:** `workflow_dispatch` is the only trigger. The removed `pull_request` guards were dead code once nothing else could trigger a run. Permissions and concurrency are unchanged.\n- **Wrong-branch runs:** a manual run on another branch would build that branch. The github-pages environment's default branch rule rejects deploys from branches other than main, and the README says to keep `main`.\n- **Lost safety net:** with no pull request checks, a broken change is only caught by the next manual run, which then deploys nothing. Ram accepted this; the README says to run the checks locally.\n- **`.gitkeep`:** Sveltia lists only `.md` files, so `.gitkeep` never shows in the CMS. The admin test stays strict.\n- **Nit:** the deploy test reads YAML as text, with no parser, to avoid adding a dependency. That's enough for the trigger block.\n\n## Verdict\nApproved by Ram. No blocking issues.\n",
+  "created_at": "2026-12-21T05:02:28.327559+00:00"
+}
