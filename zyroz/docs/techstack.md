@@ -24,10 +24,12 @@ The site is static, has no server and costs nothing to run.
   - `projects` and `posts` are Markdown/MDX files. Both have a `draft` switch; drafts are left out of the site.
   - Work history, links and site settings are YAML files.
 - **Code highlighting:** Shiki, with light and dark themes.
-- **CMS:** Sveltia CMS at `/admin`.
-  - The owner signs in with a GitHub personal access token.
-  - Edits are committed straight to the repo.
-  - There is no server and no OAuth proxy.
+- **CMS:** Sveltia CMS at `/admin` (`public/admin/index.html` loads it from unpkg, unpinned as its docs advise; `public/admin/config.yml` maps the content).
+  - The owner signs in with a fine-grained GitHub token for this repo only (Contents read and write), kept in that browser.
+  - Each save commits straight to `main`, so the Deploy workflow publishes it in about 2 minutes. There is no server and no OAuth proxy.
+  - Singletons edit `site.yaml` (one `site` object) and `work.yaml`/`links.yaml` (root lists); collections edit projects and posts, with new entries starting as drafts and a hidden `placeholder` flag kept.
+  - Uploaded images go next to the content (`src/content/{projects,posts}/images/`, referenced as `./images/...`) so Astro's `image()` optimizes them; a missing image fails the build.
+  - `output.omit_empty_optional_fields` keeps empty optional fields out of the files. CMS posts are Markdown; MDX is written by hand.
 - **SEO:**
   - Each page has its own title and description, a canonical URL on the custom domain, and Open Graph and Twitter card tags.
   - `@astrojs/sitemap` generates the sitemap.
@@ -70,7 +72,7 @@ src/components/                 PascalCase .astro components
 src/styles/global.css           Tailwind @theme tokens, light and dark
 src/lib/                        seo, og, format, posts and projects helpers
 public/admin/                   Sveltia CMS (index.html, config.yml)
-public/images/uploads/          CMS media
+src/content/*/images/           CMS-uploaded images, next to their content
 public/CNAME                    custom domain
 .github/workflows/deploy.yml    check, build, test, deploy to Pages
 tests/                          Playwright smoke tests
@@ -83,6 +85,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 ## Testing
 
 - CI runs `astro check`, `astro build` and the Playwright smoke tests.
+- `tests/admin.spec.ts` checks that `/admin` serves the CMS, that every file and folder in its config exists, and that its project and post field names are schema keys.
 - The smoke tests load `/`, a project page and a post page in light and dark mode, and check that there are no console errors.
 - The Playwright build sets `TEST_FIXTURES=1`, so projects and posts come from `tests/fixtures/projects/` and `tests/fixtures/posts/` (published copies of the placeholders plus one draft each) instead of `src/content/`. The tests therefore don't depend on which real projects and posts are published. That build writes to `dist-test/` with its own content cache (`node_modules/.astro-test`), so test content never reaches `dist/` or the real cache.
 
@@ -101,7 +104,7 @@ URLs: `/`, `/software/<slug>`, `/writing/<slug>`, `/rss.xml` and `/admin`.
 - **Configuration:** no `.env` file and no secrets.
   - The site URL (custom domain) is set in `astro.config.mjs`.
   - `public/CNAME` holds the domain for GitHub Pages.
-- **CMS locally:** open http://localhost:4321/admin in Chrome or Edge and choose "Work with Local Repository". It edits the files on disk.
+- **CMS locally:** open http://localhost:4321/admin/index.html in Chrome or Edge and choose "Work with Local Repository". It edits the files on disk.
 - **Content:** site settings and work history are real (from the owner's resume). Projects and posts are placeholder drafts kept as examples, to be replaced through the CMS.
 
 ### Developer commands

@@ -1,0 +1,129 @@
+{
+  "workflow_id": "wf-20261221-20d3e687",
+  "step_id": "requirements",
+  "feature_summary": "Sveltia CMS at /admin edits site settings (incl. analyticsToken), work history, links, projects and posts. It signs in with a GitHub token and commits straight to main, which redeploys the site. Images must stay entry-relative for Astro's image().",
+  "proposed_design": "public/admin/index.html (Sveltia script, noindex) + public/admin/config.yml: backend github nameisramg/website main; singletons Site settings, Work history (root list), Links (root list); folder collections Projects (identifier name, slug from name) and Posts (slug from title, date-only), both with draft switch, SEO group, hidden placeholder; project images saved to src/content/projects/images and post images to src/content/posts/images, referenced ./images/... Tests check /admin serves the CMS and the config points at real files and fields.",
+  "topics": [
+    {
+      "id": "edge_case",
+      "label": "Edge Cases",
+      "required": true
+    },
+    {
+      "id": "technical_constraint",
+      "label": "Technical Constraints",
+      "required": true
+    },
+    {
+      "id": "functional_constraint",
+      "label": "Functional Constraints / Limitations",
+      "required": true
+    },
+    {
+      "id": "impact_on_existing",
+      "label": "Impact on Existing Functionality",
+      "required": true
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "required": false
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "required": false
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "required": false
+    }
+  ],
+  "artifact": "requirements_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "Each save in the CMS commits straight to main, which runs the Deploy workflow and goes live in about 2 minutes. There's no pull request per edit, and drafts stay hidden until you switch draft off. OK?",
+      "topic": "impact_on_existing",
+      "topics": [
+        "impact_on_existing"
+      ],
+      "asked_at": "2026-12-21T04:45:36.449822+00:00",
+      "answer": "Yes, that's fine: CMS saves commit to main and deploy in ~2 minutes; drafts stay hidden.",
+      "answered_at": "2026-12-21T04:46:13.993116+00:00",
+      "outcome": "confirmed"
+    },
+    {
+      "id": "q-2",
+      "question": "Sign-in: you create a fine-grained GitHub token for nameisramg/website only, with Contents read and write (nothing else), and paste it on the CMS login screen (\"Sign In with Token\"). It stays in that browser only. OK, or do you prefer a classic token?",
+      "topic": "technical_constraint",
+      "topics": [
+        "technical_constraint"
+      ],
+      "asked_at": "2026-12-21T04:46:14.004615+00:00",
+      "answer": "Yes, fine-grained token for nameisramg/website only, Contents read/write.",
+      "answered_at": "2026-12-21T04:46:39.218569+00:00",
+      "outcome": "confirmed"
+    },
+    {
+      "id": "q-3",
+      "question": "Images uploaded in the CMS (project thumbnail and preview, share images) are stored next to the content (src/content/projects/images, src/content/posts/images) rather than in public/, so the site keeps resizing and compressing them. OK?",
+      "topic": "functional_constraint",
+      "topics": [
+        "functional_constraint"
+      ],
+      "asked_at": "2026-12-21T04:46:39.234362+00:00",
+      "answer": "Yes, store CMS images next to the content so Astro optimizes them.",
+      "answered_at": "2026-12-21T04:46:53.299532+00:00",
+      "outcome": "confirmed"
+    },
+    {
+      "id": "q-4",
+      "question": "New posts created in the CMS are Markdown (.md). MDX posts (Markdown with embedded components) would still be written by hand in the repo and won't show up in the CMS. OK?",
+      "topic": "edge_case",
+      "topics": [
+        "edge_case"
+      ],
+      "asked_at": "2026-12-21T04:46:53.310648+00:00",
+      "answer": "Yes, CMS posts are Markdown only; MDX by hand.",
+      "answered_at": "2026-12-21T04:48:07.080150+00:00",
+      "outcome": "confirmed"
+    }
+  ],
+  "topic_coverage": {
+    "edge_case": 1,
+    "technical_constraint": 1,
+    "functional_constraint": 1,
+    "impact_on_existing": 1
+  },
+  "drafts": [
+    {
+      "topic": "impact_on_existing",
+      "value": "Saving in the CMS commits straight to main and triggers the Deploy workflow (~2 min); no PR per edit",
+      "source": "zyroz/docs/techstack.md:27-30, .github/workflows/deploy.yml",
+      "confidence": "certain"
+    },
+    {
+      "topic": "technical_constraint",
+      "value": "Sign-in with a fine-grained GitHub token limited to nameisramg/website, Contents read/write; stored in that browser only",
+      "source": "",
+      "confidence": "inferred"
+    },
+    {
+      "topic": "functional_constraint",
+      "value": "Images uploaded through the CMS are stored next to the content (src/content/projects/images, src/content/posts/images) so Astro optimizes them",
+      "source": "",
+      "confidence": "inferred"
+    },
+    {
+      "topic": "edge_case",
+      "value": "New posts are Markdown (.md) only; MDX posts are written by hand",
+      "source": "",
+      "confidence": "inferred"
+    }
+  ],
+  "started_at": "2026-12-21T04:45:32.122044+00:00"
+}
