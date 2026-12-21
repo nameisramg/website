@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "verification",
+  "artifact_type": "verification_checklist",
+  "content": "# Verification: Cloudflare Web Analytics\n\n## Checklist\n- [x] **Real build:** `dist/index.html` has the Cloudflare beacon with token 39bf7f91\u202658df, as `type=\"module\"`, matching Cloudflare's snippet.\n- [x] **Test build:** `dist-test/` has no beacon. The Playwright test passes in all 3 projects.\n- [x] **Dev server** (http://localhost:4321): no beacon, and no cookies.\n- [x] **Docs:** idea.md, techstack.md and the README list cookieless Cloudflare Web Analytics.\n- [ ] **After merge and deploy (Ram):** visit https://thenameisramg.in, then open Cloudflare \u2192 Web Analytics \u2192 thenameisramg.in. A visit should appear within a few minutes. Ad blockers may block the beacon, so check in a browser without one.\n\n## Decisions needed\nNone. Every choice was confirmed in requirements and design.\n",
+  "created_at": "2026-12-21T04:37:44.659427+00:00"
+}

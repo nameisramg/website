@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "code_review",
+  "artifact_type": "review_summary",
+  "content": "# Code review: Cloudflare Web Analytics\n\n## Scope\n- `src/content.config.ts`\n- `src/data/site.yaml`\n- `src/layouts/BaseLayout.astro`\n- `tests/seo.spec.ts`\n- `README.md`\n- `zyroz/docs/idea.md` and `zyroz/docs/techstack.md`\n\n## Findings\n- **The guard is correct.** `PROD` alone would include the test build (proven red). `!process.env.TEST_FIXTURES` excludes it, and `astro dev` is not PROD. `process.env` is read at build time in the frontmatter, the same way `content.config.ts` already reads it.\n- **Escaping:** `data-cf-beacon` is `JSON.stringify` output, which Astro escapes as an attribute (the built HTML has `&quot;`). The browser decodes that to valid JSON, so Cloudflare's parser gets the same value as in its snippet.\n- **Empty token:** an empty string is falsy, so no beacon is added. This matters if the CMS saves a blank field.\n- **`is:inline`:** Astro won't hoist or bundle the external script. `type=\"module\"` is deferred, so it doesn't block rendering.\n- **Privacy:** no cookies or storage. The token is public by design.\n- **Nit, kept:** there's no automated positive test that the real build has the beacon. The Playwright suite only serves the test build, so this was checked by hand in verification.\n\n## Verdict\nNo blocking issues.\n",
+  "created_at": "2026-12-21T04:38:12.060739+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261219-c09f92a3",
+  "step_id": "discovery",
+  "artifact_type": "discovery_notes",
+  "content": "# Discovery: Cloudflare Web Analytics\n\n## Docs conflict\n`idea.md` lists analytics as out of scope for v1, and `techstack.md` lists analytics under \"Not used\". Ram chose Cloudflare Web Analytics on 2026-12-19, after comparing GoatCounter, Cloudflare, Umami and GA4. He wanted no cookies, so GA4 was rejected because it needs cookies and a consent banner. Both docs need updating, and a decision recorded.\n\n## How it works\n- A free Cloudflare account, with the site added under Web Analytics. That gives a site token.\n- The page then includes `<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\":\"\u2026\"}'>`.\n- No cookies or local storage are used, and DNS stays at GoDaddy.\n- The token is public by design: it's in every page's HTML. So it's not a secret, and it can live in content (`site.yaml`) or the config.\n\n## Where it goes\n- In `BaseLayout.astro`'s head, next to the existing inline theme script. Every page uses this layout.\n- The beacon must stay out of:\n  - the dev server, so local visits aren't counted\n  - the Playwright test build (`TEST_FIXTURES`), so tests send nothing to Cloudflare\n\n## Open\n- The site token: Ram creates it in Cloudflare.\n- Where the token lives (`site.yaml` makes it CMS-editable).\n\n## KB\nSearched: the scope decision has no analytics, and there's no earlier analytics work.\n",
+  "created_at": "2026-12-19T07:53:11.459358+00:00"
+}

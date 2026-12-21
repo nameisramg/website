@@ -20,8 +20,15 @@ const {
   type = "website",
   jsonLd,
 } = Astro.props;
+const site = await getEntry("site", "site");
 // Names the RSS feed for feed readers (see src/pages/rss.xml.ts).
-const siteName = (await getEntry("site", "site"))?.data.name ?? "Site";
+const siteName = site?.data.name ?? "Site";
+// Cloudflare Web Analytics counts only the deployed site: never the dev server or the
+// Playwright build (TEST_FIXTURES), which is also a production build.
+const analyticsToken =
+  import.meta.env.PROD && !process.env.TEST_FIXTURES
+    ? site?.data.analyticsToken
+    : undefined;
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const xHandle = (await getEntry("links", "x"))?.data.handle;
@@ -68,6 +75,14 @@ const xHandle = (await getEntry("links", "x"))?.data.handle;
         document.documentElement.classList.toggle("dark", dark);
       })();
     </script>
+    {analyticsToken && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      />
+    )}
   </head>
   <body>
     <slot />
