@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-c70b8198",
-  "step_id": "local_services",
-  "artifact_type": "local_env_plan",
-  "content": "# Local environment plan\n\n- **Services:** none. There is no database, cache, queue or Docker.\n- **Run mode:** native.\n  - Run `nvm use` (reads `.nvmrc`, Node 22), then `pnpm install`.\n  - The CMS can edit files locally through Sveltia's \"Work with Local Repository\" mode at http://localhost:4321/admin (Chrome or Edge).\n- **Configuration:** no `.env` file and no secrets.\n  - The site URL (custom domain) is set in `astro.config.mjs`. It uses a placeholder until the owner provides the domain.\n  - `public/CNAME` is added once the domain is known.\n- **Data and seeding:** the content collections are seeded with the mockups' sample content: 5 work rows, 4 projects (Tracekit has the full detail page), 4 posts, and the Elsewhere links.\n  - Every item is marked as placeholder, to be replaced through the CMS.\n  - \"Resetting\" is a git revert; there is no data store.\n- **Commands:**\n  - `pnpm dev` runs the dev server on :4321.\n  - `pnpm build` writes static files to `dist/`.\n  - `pnpm preview` serves the built site.\n  - `pnpm check` runs `astro check`.\n  - `pnpm test` runs the Playwright smoke tests.\n  - `pnpm format` runs Prettier.\n",
-  "created_at": "2026-12-18T15:05:14.167304+00:00"
-}

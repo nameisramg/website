@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-5dbfe44e",
-  "step_id": "implementation",
-  "artifact_type": "test_results",
-  "content": "# Test results (green)\n\n- **`pnpm test`:** 68 passed, 4 skipped.\n  - The skips are by design: the two mobile-only tests (home and project) don't run in the light and dark desktop projects.\n  - `tests/project.spec.ts`: all 11 tests pass in each project they apply to.\n- **`pnpm check`:** 0 errors, 0 warnings, 0 hints.\n- **`pnpm format:check`:** clean.\n- **Manual check** (dev server): Tracekit at 1280px in light and 390px in dark, and Snapdiff at 390px in dark.\n  - No horizontal overflow at 390px (scrollWidth 390).\n  - The usage code scrolls inside its box.\n",
-  "created_at": "2026-12-18T15:53:35.824972+00:00"
-}

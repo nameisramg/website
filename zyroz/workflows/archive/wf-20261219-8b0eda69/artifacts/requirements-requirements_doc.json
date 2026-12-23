@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-8b0eda69",
-  "step_id": "requirements",
-  "artifact_type": "requirements_doc",
-  "content": "# Requirements: hide the placeholder writing\n\n- **R1:** the 4 placeholder posts get `draft: true` and stay in `src/content/posts/` as CMS examples.\n- **R2:** with no published posts, the real build has:\n  - no Writing section\n  - no `/writing/*` pages\n  - no post share images\n  - no posts in the sitemap\n  - no RSS items\n- **R3:** `/rss.xml` stays, valid and empty, and is still advertised on every page.\n- **R4:** tests read `tests/fixtures/posts/` when `TEST_FIXTURES` is set: the 4 posts published, plus a drafted `hidden-post`. A test proves the draft is hidden from the home page, its page, its share image, the sitemap and RSS.\n- **Out of scope:** projects (already hidden), content changes, the deploy.\n",
-  "created_at": "2026-12-19T07:09:32.418942+00:00"
-}

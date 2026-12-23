@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-dc00d00f",
-  "step_id": "discovery",
-  "artifact_type": "discovery_notes",
-  "content": "# Discovery: manual-only deploys\n\n- **The ask:** Ram wants the Deploy workflow to run only when started by hand, and nothing automatic, not even pull request checks (\"No, fully manual\").\n- **The workflow today:** `.github/workflows/deploy.yml` triggers on push to main, on pull_request into main, and on workflow_dispatch. The upload and deploy steps skip pull requests through `github.event_name != 'pull_request'`.\n- **Conflicts with the docs:**\n  - **README:** line 95 says it runs on every push and PR; line 129 says a CMS save publishes in about 2 minutes.\n  - **techstack.md:** lines 29 and 44 say the same.\n  - **The CMS decision (2026-12-21)** says each save commits to main and deploys.\n  - All three are updated, and a new decision supersedes the publishing part.\n- **Effect:** merges and CMS saves reach `main` but not the live site until Ram runs Deploy (Actions \u2192 Deploy \u2192 Run workflow, or `gh workflow run deploy.yml --ref main`). A broken change is only caught by that manual run's checks. A failed run deploys nothing, so the live site stays as it was.\n- **KB:** the deploy work log and the CMS decision, which are superseded here.\n",
-  "created_at": "2026-12-21T04:56:40.314096+00:00"
-}

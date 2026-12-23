@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-9a6d4604",
-  "step_id": "ship",
-  "artifact_type": "pull_request",
-  "content": "## Commit\n- **Branch:** `chore/bootstrap-site`\n- **Message:** feat: RSS feed of published posts at /rss.xml (102/102 passing, 6 skipped by design)\n- **Files:**\n  - `package.json`, `pnpm-lock.yaml`\n  - `src/layouts/BaseLayout.astro`\n  - `src/pages/rss.xml.ts`\n  - `tests/rss.spec.ts`\n  - the decision record\n  - the agent files and README updated by `record_decision`\n  - the workflow records\n- **Left out:** `.claude/` (the app's untracked launch config).\n\n## Pull Request\nNo PR: there's no git remote and `gh` isn't signed in; the owner chose to commit locally only. To open it later:\n1. `gh repo create personal-website --public --source . --remote origin`\n2. `git push -u origin main chore/bootstrap-site`\n3. `gh pr create --base main --head chore/bootstrap-site`\n",
-  "created_at": "2026-12-18T16:41:38.488595+00:00"
-}

@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-208a7e18",
-  "step_id": "ship",
-  "artifact_type": "pull_request",
-  "content": "## Commit\n- **Branch:** `chore/bootstrap-site`\n- **Message:** feat: real content from the resume, projects hidden as drafts (126/126 passing, 6 skipped by design)\n- **Files:**\n  - the content files (site, work, links and the 4 projects)\n  - config, `lib/projects.ts` and its 3 callers\n  - `playwright.config.ts`, the test fixtures, and the home and SEO specs\n  - `techstack.md` and the decision record\n  - the agent files and README\n  - this workflow's records\n- **Left out:**\n  - `.claude/` (the app's launch config)\n  - the paused deploy workflow's records (`wf-20261218-d81d2b73`)\n\n## Pull Request\nNo PR: there's no git remote and `gh` isn't signed in; the owner chose to commit locally only.\n",
-  "created_at": "2026-12-19T07:06:36.336364+00:00"
-}

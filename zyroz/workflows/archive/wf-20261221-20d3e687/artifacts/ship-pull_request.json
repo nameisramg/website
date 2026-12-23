@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-20d3e687",
-  "step_id": "ship",
-  "artifact_type": "pull_request",
-  "content": "# Pull request\n\n## Commit\n011e761, \"feat: add Sveltia CMS at /admin (144/144 passing, 6 skipped by design)\", on `feature/sveltia-cms-at-admin`.\n\nFiles:\n- public/admin/index.html and public/admin/config.yml\n- tests/admin.spec.ts\n- README.md and zyroz/docs/techstack.md\n- the decision record\n- the regenerated agent files\n- this workflow's records\n\n## Pull Request\nhttps://github.com/nameisramg/website/pull/4, into `main`.\n",
-  "created_at": "2026-12-21T04:53:20.912852+00:00"
-}

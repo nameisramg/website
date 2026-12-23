@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-8b0eda69",
-  "step_id": "implementation",
-  "artifact_type": "implementation_summary",
-  "content": "# Implementation summary\n\n- **`src/content/posts/*.md`:** `draft: true` on the 4 placeholder posts.\n- **`src/content.config.ts`:** the posts loader reads `tests/fixtures/posts` under `TEST_FIXTURES`.\n- **`tests/fixtures/posts/`** (new): the 4 posts, published, plus the drafted `hidden-post.md`.\n- **`tests/post.spec.ts`:** the \"drafted posts are hidden\" test.\n- **`astro.config.mjs`:** test builds use `outDir` `dist-test` and `cacheDir` `node_modules/.astro-test`. This fixes cache and output mixing between test and real builds, which affected the project fixtures from the previous commit too.\n- **`.gitignore`, `.prettierignore`:** `dist-test/`.\n- **`tests/seo.spec.ts`:** the built-file check reads `dist-test`.\n- **`zyroz/docs/techstack.md`:** post fixtures, the separate test output and cache, and the content state.\n",
-  "created_at": "2026-12-19T07:11:59.652593+00:00"
-}

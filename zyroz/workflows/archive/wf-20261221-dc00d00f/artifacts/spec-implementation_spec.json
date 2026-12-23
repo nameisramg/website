@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-dc00d00f",
-  "step_id": "spec",
-  "artifact_type": "implementation_spec",
-  "content": "# Implementation spec: manual-only deploys\n\n## Tasks\n1. **`tests/deploy.spec.ts`:** read the workflow file. Slice the text from `on:` to `permissions:`. Expect it to contain `workflow_dispatch` and to have no `push:` or `pull_request:`. Expect `pnpm check`, `pnpm test` and `pnpm build` to each appear before `actions/deploy-pages`.\n2. **`deploy.yml`:** set the triggers to `workflow_dispatch` only, update the header comment, and remove the two pull_request guards.\n3. **Docs:**\n   - the README Deploying and CMS paragraphs\n   - the techstack.md Hosting, CMS and Testing lines\n   - `record_decision`\n4. **Checks:** `pnpm test` (expect 147 passed: 144 + 1\u00d73), `pnpm check`, Prettier, and parsing the YAML.\n\n## Review focus\n- **Rejected runs:** a manual run from a non-main branch. The github-pages environment's branch rule (default branch only) rejects it, so the workflow never needs to check the ref itself.\n- **Nothing automatic:** no automatic run remains, including on pull requests.\n",
-  "created_at": "2026-12-21T04:58:11.222934+00:00"
-}

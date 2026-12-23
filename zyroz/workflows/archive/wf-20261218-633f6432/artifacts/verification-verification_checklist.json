@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-633f6432",
-  "step_id": "verification",
-  "artifact_type": "verification_checklist",
-  "content": "# Verification: SEO and share images\n\n## Checklist\nRam confirmed all items (\"All good\") on 2026-12-18, on the dev server from `.claude/launch.json`.\n\n- [x] **Share images** (home, Tracekit, the newest post) fit inside the card.\n- [x] **Pages** look unchanged, with slash-less addresses.\n- [x] **robots.txt** blocks /admin and names the sitemap.\n- [x] **Feed** post links have no trailing slash.\n- [x] **Head tags and JSON-LD** (automated tests, plus the dev-server check).\n- [x] **SEO overrides and escaping** (temporary edits, see test_results).\n- [ ] **After deploy:** a shared link previews with the card (needs the real domain). Moved to follow-ups.\n\n## Decisions needed\n1. **Placeholder site description.** \u2192 decided 2026-12-18 (Ram): keep (placeholder, to be replaced through the CMS).\n2. **`og:title` with \" \u2014 Ram\".** \u2192 decided 2026-12-18 (Ram): keep.\n3. **Name repeated on the home card.** \u2192 decided 2026-12-18 (Ram): keep.\n4. **Light-only cards.** \u2192 decided 2026-12-18 (Ram): keep.\n5. **Home card as the fallback.** \u2192 decided 2026-12-18 (Ram): keep.\n6. **`twitter:creator` from the X link.** \u2192 decided 2026-12-18 (Ram): keep.\n\nRecorded in `zyroz/docs/decisions/` (SEO decision).\n",
-  "created_at": "2026-12-18T16:51:07.886791+00:00"
-}

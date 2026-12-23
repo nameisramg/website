@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-5dbfe44e",
-  "step_id": "ship",
-  "artifact_type": "pull_request",
-  "content": "## Commit\n- **Hash:** `3c7a012`\n- **Branch:** `chore/bootstrap-site`\n- **Message:** feat: project pages at /software/<slug> (71/71 passing, 4 skipped by design)\n- **Files:**\n  - `src/content.config.ts`\n  - `src/content/projects/{tracekit,snapdiff,pgwire,cronlint}.md`\n  - `src/components/{Icon,ProjectHeader,MetaGrid,CopyCommand,CodeBlock}.astro`\n  - `src/pages/software/[slug].astro`\n  - `src/styles/global.css`\n  - `tests/project.spec.ts`\n  - the decision record\n  - the agent files and README updated by `record_decision`\n  - the workflow records\n\n## Pull Request\nNo PR: there's no git remote and `gh` isn't signed in; the owner chose to commit locally only. To open it later:\n1. `gh repo create personal-website --public --source . --remote origin`\n2. `git push -u origin main chore/bootstrap-site`\n3. `gh pr create --base main --head chore/bootstrap-site`\n",
-  "created_at": "2026-12-18T15:58:22.767617+00:00"
-}

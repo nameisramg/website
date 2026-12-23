@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-9a6d4604",
-  "step_id": "verification",
-  "artifact_type": "verification_checklist",
-  "content": "# Verification: RSS feed\n\n## Checklist\nRam confirmed all items (\"All good\") on 2026-12-18. The dev server came from `.claude/launch.json`.\n\n- [x] **The feed** at /rss.xml shows \"Ram \u2014 Writing\", the description and 4 posts, newest first.\n- [x] **Item links** are full https addresses (example.com for now).\n- [x] **Feed readers** find it through the head link (alternate link present, title \"Ram \u2014 Writing\").\n- [x] **No visible change** to the pages.\n- [x] **Drafts and special characters** (checked by me, see test_results).\n\n## Decisions needed\n1. **Trailing slash** in feed links. \u2192 decided 2026-12-18 (Ram): keep; settle it site-wide with the SEO canonical URLs.\n2. **Item identity** from the file name. \u2192 decided 2026-12-18 (Ram): keep, with no guid field.\n\nRecorded in `zyroz/docs/decisions/` (RSS feed decision).\n",
-  "created_at": "2026-12-18T16:34:29.581337+00:00"
-}

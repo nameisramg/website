@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-d81d2b73",
-  "step_id": "implementation",
-  "artifact_type": "implementation_summary",
-  "content": "# Implementation summary\n\n- **`.github/workflows/deploy.yml`** (new):\n  - The build job runs checkout, pnpm, then Node from `.nvmrc` with the pnpm cache, then a frozen install, then the cached Chromium. After that it runs `pnpm check`, `pnpm test`, `pnpm build`, and uploads `dist` on push or dispatch.\n  - The deploy job runs `actions/deploy-pages@v5`, with Pages permissions, outside pull requests.\n- **`public/CNAME`** (new): `thenameisramg.in`.\n- **`astro.config.mjs`:** `site` is `https://thenameisramg.in`, and the placeholder shortcut comment is gone.\n- **`src/layouts/BaseLayout.astro`:** the placeholder shortcut comment is removed.\n- **`tests/seo.spec.ts`:** `SITE` is the real domain, and there's a new CNAME test.\n- **`README.md`:**\n  - a Deploying section with the owner's one-time steps: Pages source, DNS table, custom domain, Enforce HTTPS, domain verification\n  - the project structure now lists `public/CNAME` and `.github/workflows`\n",
-  "created_at": "2026-12-19T07:25:38.463212+00:00"
-}

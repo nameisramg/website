@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-dc00d00f",
-  "step_id": "requirements",
-  "artifact_type": "requirements_doc",
-  "content": "# Requirements: manual-only deploys\n\n- **R1:** `.github/workflows/deploy.yml` triggers only on `workflow_dispatch`. There are no push or pull_request triggers.\n- **R2:** a manual run still runs check, test and build before uploading and deploying. A failure deploys nothing.\n- **R3:** the README and techstack.md say how to publish (Actions \u2192 Deploy \u2192 Run workflow, or `gh workflow run deploy.yml --ref main`), and that merges and CMS saves wait on main until then.\n- **R4:** a decision is recorded that supersedes \"each save \u2026 deploys\" in the 2026-12-21 CMS decision.\n- **R5:** a test guards R1.\n",
-  "created_at": "2026-12-21T04:57:00.294065+00:00"
-}

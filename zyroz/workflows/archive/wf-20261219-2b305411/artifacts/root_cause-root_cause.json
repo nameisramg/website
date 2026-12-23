@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-2b305411",
-  "step_id": "root_cause",
-  "artifact_type": "root_cause",
-  "content": "# Root cause\n\n`src/data/site.yaml` `email` was set from the resume (wf-20261219-208a7e18), because no other public address was known then. Every place that shows the email reads that one field: EmailRow (link and copy), and nothing else holds a copy. Fix: change the field; record a decision that supersedes the \"resume email\" line.\n",
-  "created_at": "2026-12-19T07:17:13.667215+00:00"
-}

@@ -21,8 +21,6 @@ The first version includes:
 - **RSS feed** for posts.
 - **Hosting** on GitHub Pages, on a custom domain, at no cost.
 
-The full scope is in [zyroz/docs/idea.md](zyroz/docs/idea.md).
-
 ## Tech stack
 
 - **Framework:** Astro 7, building a static site
@@ -35,8 +33,6 @@ The full scope is in [zyroz/docs/idea.md](zyroz/docs/idea.md).
 - **Tooling:** pnpm and Prettier
 - **Hosting:** GitHub Pages, deployed with GitHub Actions
 - **Analytics:** Cloudflare Web Analytics, with no cookies. The site token is `analyticsToken` in `src/data/site.yaml`, and only the deployed build loads it.
-
-Details and reasons are in [zyroz/docs/techstack.md](zyroz/docs/techstack.md).
 
 ## Prerequisites
 
@@ -83,7 +79,6 @@ public/CNAME        custom domain for GitHub Pages
 .github/workflows/  deploy.yml: check, test, build, deploy to GitHub Pages
 tests/              Playwright smoke tests
 design-reference/   design system and mockups (read-only)
-zyroz/              project docs, knowledge base and workflows
 ```
 
 The scaffold created `src/layouts`, `src/pages/index.astro`, `src/styles` and `tests`. Feature work adds the other folders.
@@ -163,21 +158,3 @@ The CMS settings are in `public/admin/config.yml`. Field names must match
 - **Commits:** follow the [Conventional Commits](https://www.conventionalcommits.org) format (`feat:`, `fix:`, `chore:` and so on).
 - **Branches:** `feature/`, `fix/` and `chore/` branches, merged into `main` through pull requests.
 - **Formatting:** run `pnpm format` before committing.
-
-<!-- zyroz:begin — managed by Zyroz, edits inside this block are overwritten -->
-## Development with Zyroz
-
-This project is developed with [Zyroz](https://github.com/zyrozHQ/zyroz), which guides AI coding
-assistants (Claude Code, Codex, Cursor, Cline, ...) through gated development workflows.
-
-- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `decisions/2026-12-18-blog-post-page-layout-and-drafts.md`, `decisions/2026-12-18-project-page-content-model-and-fallbacks.md`, `decisions/2026-12-18-rss-feed-summaries-autodiscovery-only-links-from-file-names.md`, `decisions/2026-12-18-seo-slash-less-canonical-urls-and-generated-share-images.md`, `decisions/2026-12-19-placeholder-posts-hidden-as-drafts-test-builds-use-their-own.md`, `decisions/2026-12-19-public-email-is-hello-thenameisramg-in.md`, `decisions/2026-12-19-real-content-from-the-resume-projects-hidden-as-drafts-tests.md`, `decisions/2026-12-21-cookieless-cloudflare-web-analytics-on-the-deployed-site-onl.md`, `decisions/2026-12-21-deploys-run-only-by-hand-placeholder-content-removed.md`, `decisions/2026-12-21-sveltia-cms-publish-on-save-fine-grained-token-images-beside.md`). Every AI session reads
-  them in full; update them when a decision changes.
-- **Get set up:** install Zyroz and connect your AI client once per machine (see the Zyroz
-  README), then open an AI session in this folder. Zyroz greets you in the assistant's first reply.
-- **Work:** describe the task (*"add CSV export"*, *"fix the login timeout"*). The assistant
-  starts the matching workflow, searches the knowledge base, and asks for your approval where a
-  step needs it.
-- **What's committed:** `zyroz/` (docs, profile, rules, skills, knowledge base, workflows) and
-  the Zyroz blocks in `CLAUDE.md`, `AGENTS.md`, `.clinerules` and `.cursor/rules/zyroz.mdc`.
-  `zyroz/logs/`, `zyroz/worklogs/` and `zyroz/.cache/` stay on your machine.
-<!-- zyroz:end -->

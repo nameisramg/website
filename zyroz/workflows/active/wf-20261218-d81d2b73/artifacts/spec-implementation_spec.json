@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-d81d2b73",
-  "step_id": "spec",
-  "artifact_type": "implementation_spec",
-  "content": "# Implementation spec\n\n**Branch:** PR #1 was merged by Ram, so this work continues on `chore/github-pages-deploy` from the merged `main` (`2015557`). Its PR will target `main`.\n\n## Tasks\n1. **Red:**\n   - `tests/seo.spec.ts`: `SITE = \"https://thenameisramg.in\"`.\n   - New test: `/CNAME` serves `thenameisramg.in`.\n2. **Domain:**\n   - `astro.config.mjs` `site`, with the shortcut comments removed (astro.config.mjs and BaseLayout.astro).\n   - `public/CNAME`.\n3. **`.github/workflows/deploy.yml`**, as designed. Parse it as YAML locally.\n4. **README:** a \"Deploying\" section with the owner's steps and the DNS records.\n5. **Checks:** check, Prettier, the full suite, a real build (`dist/CNAME`, canonicals on the new domain).\n6. **Push and open a PR.** The workflow's `build` job must pass on GitHub; `deploy` is skipped for PRs.\n\n## Review focus\n- Only `dist/` is uploaded; the PR run never deploys.\n- Permissions are minimal: `contents: read`, with `pages`/`id-token` write only on `deploy`.\n- No placeholder domain is left in src, tests or config.\n- The README DNS values match GitHub's docs.\n",
-  "created_at": "2026-12-19T07:24:08.155024+00:00"
-}

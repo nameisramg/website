@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-633f6432",
-  "step_id": "testing",
-  "artifact_type": "failing_tests",
-  "content": "# Failing tests (red)\n\n`tests/seo.spec.ts`: 7 tests \u00d7 3 projects gave 18 failed and 3 passed.\n- **Failing for missing behavior:**\n  - \"head tags\": no canonical or OG tags.\n  - \"JSON-LD\": no script.\n  - \"share images\": the `/og/*.png` routes 404.\n  - \"robots\": 404.\n  - \"feed links are slash-less\": the links end with `/`.\n  - \"pages are built as .html files\": the build writes `x/index.html`.\n- **Passing already (3):** \"canonical path serves directly\". Astro's preview server answers `/x` from `x/index.html` with no redirect, unlike GitHub Pages, so it's only a regression guard. \"pages are built as .html files\" is the real check for R1.\n\n| Test | Requirement |\n|---|---|\n| pages are built as .html files, canonical path serves directly | R1 |\n| head tags | R2 |\n| JSON-LD | R3 |\n| robots | R5 |\n| share images | R6 |\n| feed links are slash-less | R1 |\n\nR4 (overrides) is checked manually during verification.\n",
-  "created_at": "2026-12-18T16:45:42.399939+00:00"
-}
