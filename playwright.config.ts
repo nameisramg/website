@@ -6,7 +6,9 @@ export default defineConfig({
   testDir: "tests",
   use: { baseURL: "http://localhost:4322" },
   webServer: {
-    command: "pnpm build && pnpm preview --port 4322 --ignore-lock",
+    // Test-only public files (the header video) are added to the test build only.
+    command:
+      "pnpm build && cp -R tests/fixtures/public/. dist-test/ && pnpm preview --port 4322 --ignore-lock",
     url: "http://localhost:4322",
     reuseExistingServer: false,
     timeout: 120_000,

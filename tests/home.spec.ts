@@ -37,7 +37,7 @@ test("theme toggle flips and persists", async ({ page }) => {
 test("sections in order", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Work",
-    "Software",
+    "Pet Projects",
     "Writing",
     "Elsewhere",
   ]);
@@ -66,7 +66,10 @@ test("software rows", async ({ page }) => {
     "/software/pgwire",
     "/software/cronlint",
   ]);
-  await expect(links.first()).toContainText("1.4M");
+  // AC-4: thumbnail, name and description, with nothing after them.
+  await expect(links.first()).toHaveText(
+    /Tracekit\s*Zero-overhead OpenTelemetry spans for Node and Deno\s*$/,
+  );
 });
 
 // The test build reads tests/fixtures/projects, which has one drafted project.

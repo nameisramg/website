@@ -5,51 +5,40 @@ test.describe("tracekit page", () => {
     await page.goto("/software/tracekit");
   });
 
-  test("tracekit header and meta", async ({ page }) => {
+  // AC-3
+  test("project header", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Tracekit",
     );
-    await expect(page.getByText("v2.4.0")).toBeVisible();
     await expect(
       page.getByText("Zero-overhead OpenTelemetry spans for Node and Deno"),
     ).toBeVisible();
-    await expect(page.locator("dd")).toHaveText([
-      "1.4M / mo",
-      "TypeScript · Rust",
-      "MIT",
-    ]);
+    await expect(page.locator('main time[datetime="2026-05-01"]')).toHaveText(
+      "1 May 2026",
+    );
+    await expect(page).toHaveTitle("Tracekit — Ram");
   });
 
-  test("github button", async ({ page }) => {
+  // AC-3
+  test("project article", async ({ page }) => {
+    const article = page.locator("article.prose-post");
+    await expect(article.locator("h2")).toHaveText(["How it works"]);
+    await expect(article.locator("pre.astro-code")).toHaveCount(1);
+  });
+
+  // AC-2
+  test("no project stats", async ({ page }) => {
+    await expect(page.locator("dd, [data-version], #copy-install")).toHaveCount(
+      0,
+    );
+    await expect(page.locator("main")).not.toContainText("1.4M");
+  });
+
+  // EC-1
+  test("github link", async ({ page }) => {
     await expect(
       page.getByRole("link", { name: "View on GitHub" }),
     ).toHaveAttribute("href", "https://github.com/ramdev/tracekit");
-  });
-
-  test("sections", async ({ page }) => {
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText([
-      "Overview",
-      "Usage",
-      "Design choices",
-    ]);
-    const choices = page.locator(
-      'section[aria-labelledby="design-choices-heading"] li',
-    );
-    await expect(choices).toHaveCount(3);
-    await expect(choices.first()).toContainText("Lock-free ring buffer");
-  });
-
-  test("copy install", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    const button = page.locator("#copy-install");
-    await button.click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "npm i tracekit",
-    );
-    await expect(button).toContainText("Copied");
-    await page.waitForTimeout(1600);
-    await expect(button).toContainText("npm i tracekit");
-    await expect(button).not.toContainText("Copied");
   });
 
   test("next and all software", async ({ page }) => {
@@ -58,7 +47,7 @@ test.describe("tracekit page", () => {
       "Next: Snapdiff",
     );
     await expect(
-      footer.getByRole("link", { name: "All software" }),
+      footer.getByRole("link", { name: "All pet projects" }),
     ).toHaveAttribute("href", "/#software");
   });
 
@@ -70,7 +59,16 @@ test.describe("tracekit page", () => {
     expect(after).not.toBe(before);
   });
 
-  test("mobile buttons full width", async ({ page }, testInfo) => {
+  // EC-5: measured against the column, because a phone widens its viewport to fit.
+  test("long inline code wraps inside the column", async ({ page }) => {
+    const article = (await page.locator("article").boundingBox())!;
+    const code = (await page.locator("article p code").boundingBox())!;
+    expect(code.x + code.width).toBeLessThanOrEqual(
+      article.x + article.width + 1,
+    );
+  });
+
+  test("mobile button full width, no overflow", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "mobile only");
     const main = await page.locator("main").boundingBox();
     const button = await page
@@ -100,18 +98,31 @@ test("last project wraps to the first", async ({ page }) => {
   ).toHaveAttribute("href", "/software/tracekit");
 });
 
-test("sparse project hides empty parts", async ({ page }) => {
-  await page.goto("/software/snapdiff");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Snapdiff");
-  await expect(page.locator("dd")).toHaveText(["310K"]);
-  await expect(page.getByRole("link", { name: "View on GitHub" })).toHaveCount(
-    0,
+// EC-1, EC-4: other sites, including GitHub look-alikes, get the neutral label.
+test("other links say Visit project", async ({ page }) => {
+  for (const [slug, href] of [
+    ["snapdiff", "https://snapdiff.example.com"],
+    ["cronlint", "https://github.com.example.org/cronlint"],
+  ]) {
+    await page.goto(`/software/${slug}`);
+    await expect(
+      page.getByRole("link", { name: "Visit project" }),
+      slug,
+    ).toHaveAttribute("href", href);
+    await expect(
+      page.getByRole("link", { name: "View on GitHub" }),
+      slug,
+    ).toHaveCount(0);
+  }
+});
+
+// EC-2
+test("no button without a link", async ({ page }) => {
+  await page.goto("/software/pgwire");
+  await expect(page.locator("article.prose-post")).toHaveText(
+    /A short article about Pgwire\./,
   );
-  await expect(page.getByRole("heading", { name: "Usage" })).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", { name: "Design choices" }),
-  ).toHaveCount(0);
-  await expect(page.locator("[data-version]")).toHaveCount(0);
+  await expect(page.locator("main a")).toHaveCount(0);
 });
 
 test("home software links resolve", async ({ page }) => {
@@ -124,15 +135,4 @@ test("home software links resolve", async ({ page }) => {
     const res = await page.request.get(href);
     expect(res.status(), href).toBe(200);
   }
-});
-
-test("sparse project has no extra line under the title block", async ({
-  page,
-}) => {
-  await page.goto("/software/snapdiff");
-  const border = await page
-    .locator("main > section")
-    .first()
-    .evaluate((el) => getComputedStyle(el).borderBottomWidth);
-  expect(border).toBe("0px");
 });

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
@@ -53,6 +54,33 @@ const links = defineCollection({
   }),
 });
 
+const publicDir = process.env.TEST_FIXTURES
+  ? "tests/fixtures/public"
+  : "public";
+
+// Optional image or silent looping video above the article; with both, the image is
+// the video's cover. The CMS uploads videos to public/videos.
+const header = ({ image }: SchemaContext) =>
+  z
+    .object({
+      image: image().optional(),
+      video: z
+        .string()
+        .regex(
+          /^\/videos\/.+\.(mp4|webm)$/i,
+          "video must be an MP4 or WebM file",
+        )
+        .refine((path) => existsSync(publicDir + decodeURI(path)), {
+          message: "video file not found",
+        })
+        .optional(),
+      alt: z.string().min(1),
+    })
+    .refine((h) => h.image || h.video, {
+      message: "header needs an image or a video",
+    })
+    .optional();
+
 const projects = defineCollection({
   // The Playwright build sets TEST_FIXTURES to use test-only projects, so the project
   // pages stay tested while every real project is a draft.
@@ -62,41 +90,22 @@ const projects = defineCollection({
       ? "tests/fixtures/projects"
       : "src/content/projects",
   }),
-  // The Markdown body is the project page's Overview.
+  // The Markdown body is the project page's article.
   schema: ({ image }) =>
-    z
-      .object({
-        seo: seo({ image }),
-        name: z.string(),
-        description: z.string(),
-        // Display label, e.g. "1.4M".
-        downloads: z.string(),
-        order: z.number().int(),
-        thumbnail: image().optional(),
-        placeholder: z.boolean().default(false),
-        // A draft gets no home row, page, share image or sitemap entry.
-        draft: z.boolean().default(false),
-        // Project page details; every one is optional and hidden when missing.
-        version: z.string().optional(),
-        // Shown after the downloads on the project page: "1.4M / mo".
-        downloadsPeriod: z.string().optional(),
-        stack: z.array(z.string()).default([]),
-        license: z.string().optional(),
-        repo: z.url().optional(),
-        install: z.string().optional(),
-        preview: image().optional(),
-        previewAlt: z.string().optional(),
-        usage: z
-          .object({ code: z.string(), lang: z.string().default("ts") })
-          .optional(),
-        highlights: z
-          .array(z.object({ title: z.string(), description: z.string() }))
-          .default([]),
-      })
-      .refine((p) => !p.preview || !!p.previewAlt, {
-        message: "previewAlt is required when preview is set",
-        path: ["previewAlt"],
-      }),
+    z.object({
+      seo: seo({ image }),
+      header: header({ image }),
+      name: z.string(),
+      description: z.string(),
+      date: z.coerce.date(),
+      // GitHub or the live project; the page shows a button when it's set.
+      link: z.url().optional(),
+      order: z.number().int(),
+      thumbnail: image().optional(),
+      placeholder: z.boolean().default(false),
+      // A draft gets no home row, page, share image or sitemap entry.
+      draft: z.boolean().default(false),
+    }),
 });
 
 const posts = defineCollection({
@@ -110,6 +119,7 @@ const posts = defineCollection({
   schema: ({ image }) =>
     z.object({
       seo: seo({ image }),
+      header: header({ image }),
       title: z.string(),
       date: z.coerce.date(),
       description: z.string(),

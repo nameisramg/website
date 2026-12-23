@@ -189,7 +189,7 @@
 }
 
 /*
- * Shiki code blocks (CodeBlock.astro): Astro renders the light theme inline and the
+ * Shiki code blocks: Astro renders the light theme inline and the
  * dark theme as --shiki-dark variables. Use the token surface, and the dark set under .dark.
  */
 .astro-code {
@@ -201,42 +201,33 @@
 }
 
 /*
- * Markdown bodies: the project Overview (.prose-overview) and blog posts (.prose-post)
- * share the type scale, links, lists and inline code. Overview tones its later paragraphs
- * down as in the mockup; posts keep everything in full ink.
+ * Markdown bodies: blog posts and project pages (.prose-post).
  */
-:is(.prose-overview, .prose-post) :where(p, li) {
+.prose-post :where(p, li) {
   font-size: var(--text-body-md);
   line-height: var(--text-body-md--line-height);
   text-wrap: pretty;
 }
 @media (min-width: 48rem) {
-  :is(.prose-overview, .prose-post) :where(p, li) {
+  .prose-post :where(p, li) {
     font-size: var(--text-body-lg);
     line-height: var(--text-body-lg--line-height);
   }
 }
-:is(.prose-overview, .prose-post) a {
+.prose-post a {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 2px;
   overflow-wrap: anywhere;
 }
-:is(.prose-overview, .prose-post) :where(ul, ol) {
+.prose-post :where(ul, ol) {
   padding-left: 1.25rem;
   list-style: revert;
 }
-:is(.prose-overview, .prose-post) :not(pre) > code {
+.prose-post :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-}
-
-.prose-overview > p,
-.prose-overview :where(ul, ol) {
-  color: var(--on-surface-variant);
-}
-.prose-overview > p:first-child {
-  color: var(--on-surface);
+  overflow-wrap: anywhere;
 }
 
 .prose-post {

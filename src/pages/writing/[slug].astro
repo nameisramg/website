@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { getEntry, render } from "astro:content";
+import HeaderMedia from "../../components/HeaderMedia.astro";
 import ProjectHeader from "../../components/ProjectHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatLongDate, isoDate } from "../../lib/format";
@@ -17,7 +18,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, newer, older } = Astro.props;
-const { title, description, date, seo } = post.data;
+const { title, description, date, header, seo } = post.data;
 const site = await getEntry("site", "site");
 const siteName = site?.data.name ?? "Home";
 const { Content } = await render(post);
@@ -60,6 +61,8 @@ const footerLink =
             {formatLongDate(date)}
           </time>
         </header>
+
+        {header && <HeaderMedia header={header} />}
 
         <article class="prose-post">
           <Content />

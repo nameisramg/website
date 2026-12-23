@@ -1,7 +1,10 @@
 ---
 name: Cronlint
 description: Static analyzer and humanizer for cron expressions
-downloads: "42.1K"
+date: 2026-02-04
+link: https://github.com.example.org/cronlint
 order: 4
 placeholder: true
 ---
+
+A short article about Cronlint.

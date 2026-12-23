@@ -34,8 +34,6 @@ export function softwareLd(p: {
   description: string;
   url: string;
   repo?: string;
-  stack: string[];
-  license?: string;
   author: string;
 }) {
   return {
@@ -45,8 +43,6 @@ export function softwareLd(p: {
     description: p.description,
     url: p.url,
     codeRepository: p.repo,
-    programmingLanguage: p.stack.length ? p.stack : undefined,
-    license: p.license,
     author: { "@type": "Person", name: p.author },
   };
 }
