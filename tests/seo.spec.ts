@@ -39,11 +39,10 @@ test("head tags", async ({ page }) => {
     expect(await meta(page, "name", "twitter:card"), p.path).toBe(
       "summary_large_image",
     );
-    // No X profile in links.yaml, so no creator credit.
-    await expect(
-      page.locator('meta[name="twitter:creator"]'),
-      p.path,
-    ).toHaveCount(0);
+    // From the link with id "x" (tests/fixtures/links.yaml).
+    expect(await meta(page, "name", "twitter:creator"), p.path).toBe(
+      "@example",
+    );
   }
 });
 

@@ -40,7 +40,12 @@ const work = defineCollection({
 });
 
 const links = defineCollection({
-  loader: file("src/data/links.yaml"),
+  // The Playwright build reads test-only links (TEST_FIXTURES), as for projects.
+  loader: file(
+    process.env.TEST_FIXTURES
+      ? "tests/fixtures/links.yaml"
+      : "src/data/links.yaml",
+  ),
   schema: z.object({
     label: z.string(),
     handle: z.string(),

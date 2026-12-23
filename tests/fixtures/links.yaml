@@ -1,0 +1,12 @@
+# Test-only links (TEST_FIXTURES=1), so edits to src/data/links.yaml can't break the tests.
+# Listed out of order on purpose: the page sorts by `order`.
+- id: x
+  label: X
+  handle: "@example"
+  url: https://x.com/example
+  order: 2
+- id: github
+  label: GitHub
+  handle: example
+  url: https://github.com/example
+  order: 1

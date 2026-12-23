@@ -95,13 +95,16 @@ test("writing rows newest first", async ({ page }) => {
   await expect(links.first()).toContainText("Nov 2026");
 });
 
-test("elsewhere shows the email only", async ({ page }) => {
-  const section = page.locator('section[aria-labelledby="elsewhere-heading"]');
-  await expect(section.getByRole("link")).toHaveCount(1);
-  await expect(section.getByRole("link", { name: "Email" })).toHaveAttribute(
-    "href",
-    "mailto:hello@thenameisramg.in",
+test("elsewhere shows the links in order, then the email", async ({ page }) => {
+  const links = page.locator('section[aria-labelledby="elsewhere-heading"] a');
+  const hrefs = await links.evaluateAll((els) =>
+    els.map((el) => el.getAttribute("href")),
   );
+  expect(hrefs).toEqual([
+    "https://github.com/example",
+    "https://x.com/example",
+    "mailto:hello@thenameisramg.in",
+  ]);
 });
 
 test("copy email", async ({ page, context }) => {
