@@ -10,7 +10,7 @@ The first version includes:
 
 - **Home page** with four sections:
   - **Work**: company, role and years
-  - **Software**: projects, each linking to its own page
+  - **Pet Projects**: projects, each linking to its own page
   - **Writing**: posts with their dates
   - **Elsewhere**: GitHub, X and email
 - **Project pages**: an article about each project, styled like a blog post, with an optional link.

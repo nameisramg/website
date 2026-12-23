@@ -47,7 +47,7 @@ test.describe("tracekit page", () => {
       "Next: Snapdiff",
     );
     await expect(
-      footer.getByRole("link", { name: "All software" }),
+      footer.getByRole("link", { name: "All pet projects" }),
     ).toHaveAttribute("href", "/#software");
   });
 

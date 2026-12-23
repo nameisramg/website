@@ -1,40 +1,58 @@
 ---
 name: Thryve
-description: Workout planning and daily habits in one iPhone app
+description: Thryve is a simple daily to-do list for your workouts, meals and habits, with an AI coach that plans each week around how the last one went.
 date: 2026-12-23
+link: https://github.com/zyrozHQ/thryve
 order: 1
+thumbnail: ./images/thryve-logo.png
 draft: false
+header:
+  image: ./images/thryve-cover.png
+  video: /videos/thryve.mp4
+  alt: "Thryve launch video: four separate fitness apps are replaced by one checklist for workout, meals and habits, and an AI agent plans the next week"
+seo:
+  image: ./images/thryve-share.png
 ---
 
-Most people track workouts in one app and habits in another. I wanted both in one place, because training goes better when sleep, water and food are on track too.
+My fitness goal lived in four different places. So I built one app.
 
-Thryve is a personal project, designed for one person: me. I plan a week of workouts, tick off exercises as I train, log food and weight, and keep up daily habits, next to data from Apple Health.
+My goal is simple: lose weight and transform. I tried many of the apps on the market to get there, including HealthifyMe and MyFitnessPal.
 
-## What it does
+None of them kept me pushing. I needed one app to log my diet and others to log my workouts. I scrolled Instagram to learn exercises and other activities to lose weight, and used yet another app to track my habits. Each one did its own job, but together they were a distraction. I was jumping between apps instead of moving towards my goal.
 
-- **Workouts:** a weekly planner, today's exercises, and a diary of finished sessions
-- **Habits:** daily check-ins with streaks and reminders
-- **Diet:** the day's plan, and a log of what I ate
-- **Progress:** weight over time and Apple Health stats
+So I thought of building it on my own.
 
-## Design choices
+## It's just a to-do list
 
-### No accounts
+Using Thryve is as simple as using a to-do app. It has segments for my daily workout, my diet and my habits. I open it, see what today looks like, and mark whether I've done it.
 
-There is only one user, so there is no sign-up or login. The app opens straight to the day's plan.
+![Three Thryve screens side by side: today's workout with a barbell bench press marked done, the day's meals with calories and protein, and daily habits ticked off](./images/thryve-today.png)
 
-### Reminders live on the phone
+_Workout, diet and habits in Thryve. The numbers shown are sample data._
 
-The iPhone app first used a push service for habit reminders. I moved them onto the device, so they work offline and need no server.
+## The AI Coach
 
-### Plans that bend
+I don't write my plan for the day. All of it comes from AI agents like Claude and ChatGPT. I've set up my profile, my health records and my preferences, and my agents use them to prepare my activities. It follows what I did on previous days, keeps an eye on my weight, and shapes the next day or week around both.
 
-Real weeks don't follow the plan. Any date can have its own one-time workout, and the weekly plan stays as it was.
+## How next week gets planned
 
-### Food logging in plain words
+I plan the week ahead with the AI Coach, usually around Saturday.
 
-On iPhone, I type what I ate and Apple's on-device model turns it into log entries.
+1. **Look back:** It goes through my current week to see what went well and what didn't.
+2. **Ask why:** When I don't do something, I leave a comment in the app. Those reasons become part of the review.
+3. **Check in:** It asks whether I have any other preferences for next week.
+4. **Plan:** It builds next week's plan from all of that.
 
-## How it's built
+## What it's made of
 
-The iPhone app is native, written in Swift and SwiftUI. A web version in React covers most of the same screens in any phone browser. Both use the same backend, built with NestJS, TypeScript and MongoDB.
+- An iPhone app in SwiftUI, later moved to a mobile-friendly PWA in React that installs on any phone
+- A small admin app that runs only on my computer to control my AI Coach's recommendations
+- A NestJS and MongoDB backend that all of them share
+
+The coach isn't built into the app. It's a set of instructions that an AI agent follows, plus a script that reads my week and saves the new plan once I approve it.
+
+## What's next
+
+Thryve is mainly built for my personal use. There are no accounts, and each copy serves one person. But I want to make it open source, so that anybody with a similar problem can run their own copy to stay fit and healthy.
+
+The code is now public on GitHub. It still needs exercise data that's free to share, a licence, and a fully tested setup guide. There's already a coach template that anyone can fill in with their own goals and limits.

@@ -37,7 +37,7 @@ test("theme toggle flips and persists", async ({ page }) => {
 test("sections in order", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Work",
-    "Software",
+    "Pet Projects",
     "Writing",
     "Elsewhere",
   ]);

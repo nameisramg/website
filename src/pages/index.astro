@@ -48,7 +48,7 @@ const posts = await getPublishedPosts();
           ))}
         </Section>
 
-        <Section id="software" title="Software" show={projects.length > 0}>
+        <Section id="software" title="Pet Projects" show={projects.length > 0}>
           {projects.map(({ id, data }) => (
             <SoftwareRow
               href={`/software/${id}`}
