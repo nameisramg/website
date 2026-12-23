@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-208a7e18",
-  "step_id": "verification",
-  "artifact_type": "verification_checklist",
-  "content": "# Verification: real content, Software hidden\n\n## Checklist\nRam confirmed all items (\"All good\") on 2026-12-19, on the dev server.\n\n- [x] Header: \"Ram\", \"Engineering Manager\", \"19 December\".\n- [x] Work: 7 rows as agreed.\n- [x] No Software section, and `/software/tracekit` is not found.\n- [x] Writing: the 4 placeholder posts still show.\n- [x] Elsewhere: email only, and copy works.\n- [x] Light and dark both look right.\n- [x] Drafts are hidden everywhere (tested, and proven against a broken filter).\n- [x] No phone number, street area or education.\n\n## Decisions needed\n1. **Search snippet:** decided 2026-12-19 (Ram), keep.\n2. **Empty links build warning:** decided 2026-12-19 (Ram), accept.\n3. **\"Ram \u00b7 Engineering Manager\" share image footer:** decided 2026-12-19 (Ram), keep.\n\nRecorded in `zyroz/docs/decisions/`.\n",
-  "created_at": "2026-12-19T07:05:16.918009+00:00"
-}

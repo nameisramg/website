@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-20d3e687",
-  "step_id": "verification",
-  "artifact_type": "verification_checklist",
-  "content": "# Verification: Sveltia CMS\n\n## Checklist\n- [x] `/admin/index.html` loads Sveltia in the dev server with no config errors, and the config is valid against Sveltia's schema.\n- [x] Automated: the page, config paths and field names: 144 passed.\n- [ ] **Ram, locally, in Chrome or Edge:**\n  1. Run `pnpm dev` and open http://localhost:4321/admin/index.html.\n  2. Choose \"Work with Local Repository\" and select the project folder.\n  3. Open Site settings, change nothing, and Save. `git diff src/data/site.yaml` should be empty or show formatting only, and `site:` must stay the top key.\n  4. Open Work history: 7 rows, each shown as \"Company \u00b7 Role\".\n  5. Open Projects \u2192 Cronlint. Placeholder stays true and draft stays true.\n  6. Revert any changes with `git checkout -- src`.\n- [ ] **After merge, on the live site:** create the fine-grained token (README \u2192 Editing content), open https://thenameisramg.in/admin/, sign in with the token, and see the collections.\n\n## Decisions needed\n- **Sveltia script unpinned:** Sveltia's docs discourage pinning, so updates arrive automatically. The alternative is pinning to an exact version. My choice: unpinned.\n- **New entries start as drafts:** the alternative is publishing on first save. My choice: drafts.\n",
-  "created_at": "2026-12-21T04:52:03.636481+00:00"
-}

@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-20d3e687",
-  "step_id": "implementation",
-  "artifact_type": "test_results",
-  "content": "# Test results (green)\n\n- **`pnpm test`:** 144 passed, 6 skipped (mobile-only, by design). That includes the 3 new admin tests in light, dark and mobile, which failed in the red run.\n- **`pnpm check`:** 0 errors.\n- **`pnpm build`:** OK. `dist/admin/` has `index.html` and `config.yml`.\n- **`config.yml` against Sveltia's own JSON schema** (`unpkg.com/@sveltia/cms/schema/sveltia-cms.json`, checked with ajv): valid, before and after Prettier.\n- **Dev server, `/admin/index.html`:** Sveltia loads the config with no console errors and shows the sign-in screen (Local Repository, GitHub and Access Token).\n- **Prettier check:** clean.\n- **Not checked here:** signing in and saving. Local Repository mode needs Chrome or Edge (the browser pane reports it isn't supported), and token sign-in needs Ram's token. Left for Ram to check.\n",
-  "created_at": "2026-12-21T04:52:03.607378+00:00"
-}

@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-9a6d4604",
-  "step_id": "testing",
-  "artifact_type": "failing_tests",
-  "content": "# Failing tests (red)\n\n`tests/rss.spec.ts`: 3 tests \u00d7 3 projects = 9 failed.\n- **\"feed is valid RSS\":** expected 200, got 404.\n- **\"items\":** expected 4 items, got 0 (the 404 body).\n- **\"autodiscovery\":** expected 1 alternate link on `/`, got 0.\n\nAll three fail on missing behavior.\n\n| Test | Requirements |\n|---|---|\n| feed is valid RSS | R1 |\n| items | R2 |\n| autodiscovery | R4 |\n\nR3 (drafts) is checked manually during verification. R5 (no visible link) is a non-change.\n",
-  "created_at": "2026-12-18T16:32:59.329231+00:00"
-}

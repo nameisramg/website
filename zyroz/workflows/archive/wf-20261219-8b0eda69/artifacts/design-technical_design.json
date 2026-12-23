@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-8b0eda69",
-  "step_id": "design",
-  "artifact_type": "technical_design",
-  "content": "# Technical design: hide the placeholder writing\n\n- **`src/content/posts/*.md`:** add `draft: true` after `placeholder: true`.\n- **`src/content.config.ts`:** the posts loader `base` is `tests/fixtures/posts` when `process.env.TEST_FIXTURES` is set, else `src/content/posts`. The comment matches the projects one.\n- **`tests/fixtures/posts/`:** copies of the 4 posts (published), plus `hidden-post.md` (`draft: true`, a date newer than all the others, so a leak would show first).\n- **Tests:** a new \"drafted posts are hidden\" test in `tests/post.spec.ts`, covering:\n  - the home Writing section\n  - the `/writing/hidden-post` page (404)\n  - `/og/writing/hidden-post.png` (404)\n  - the sitemap\n  - `/rss.xml`\n\n  Existing post, rss, seo and home tests keep the same slugs.\n- **Unchanged:** `getPublishedPosts()` and its callers, RSS (an empty channel is valid), the layout's feed link.\n- **Docs:** `techstack.md` testing and content notes mention post fixtures.\n\nApproved by Ram together with the requirements (\"Confirm and approve\").\n",
-  "created_at": "2026-12-19T07:09:38.506427+00:00"
-}

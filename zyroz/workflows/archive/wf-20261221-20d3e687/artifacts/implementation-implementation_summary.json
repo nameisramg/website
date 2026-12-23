@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-20d3e687",
-  "step_id": "implementation",
-  "artifact_type": "implementation_summary",
-  "content": "# Implementation summary\n\n- **`public/admin/index.html`:** a static page with noindex and the Sveltia script (unpinned, from unpkg).\n- **`public/admin/config.yml`:**\n  - **Backend:** GitHub, `nameisramg/website`, branch `main`.\n  - **Output:** `omit_empty_optional_fields`.\n  - **Singletons:**\n    - site: one `site` object, with `updated` as a date and an optional analyticsToken\n    - work and links: root lists with an id pattern, int years and order\n  - **Collections:**\n    - projects: identifier `name`, every schema field, a code widget for usage, highlights as a list of objects, image fields, a collapsed SEO object, and an Overview body\n    - posts: date only, a SEO object and the body\n    - both: draft defaults to true, `placeholder` is hidden, and images go in `./images` next to the entry\n- **`tests/admin.spec.ts`:** three tests (the CMS page, that config paths exist, and that field names match the schema).\n- **README:** an \"Editing content (CMS)\" section (sign-in token steps, local mode, publishing), and the structure line.\n- **`techstack.md`:** details on the CMS, the image location and the admin test.\n",
-  "created_at": "2026-12-21T04:52:03.618050+00:00"
-}

@@ -27,3 +27,10 @@ pnpm-debug.log*
 # Playwright
 test-results/
 playwright-report/
+
+# planning files and AI agent instructions: local only, never commit
+/zyroz/
+/CLAUDE.md
+/AGENTS.md
+/.clinerules
+/.cursor/

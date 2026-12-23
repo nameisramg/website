@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-8b0eda69",
-  "step_id": "spec",
-  "artifact_type": "implementation_spec",
-  "content": "# Implementation spec\n\n## Tasks\n1. Copy the 4 posts to `tests/fixtures/posts/`; add `hidden-post.md` (draft, newest date).\n2. Red: a \"drafted posts are hidden\" test in `tests/post.spec.ts`. It should fail once the fixture is in place, the moment the draft filter is bypassed (proven by breaking the filter, as for projects).\n3. Posts loader base switches under `TEST_FIXTURES`.\n4. `draft: true` on the 4 real posts.\n5. Real build check: no `dist/writing`, no `dist/og/writing`, no writing in the sitemap, an empty RSS channel, and a home page with Work and Elsewhere only.\n6. `techstack.md` notes; check, format, full suite; the dev server look.\n\n## Review focus\n- The test build never reads `src/content/posts`.\n- RSS stays valid with no items.\n- No other caller reads posts without `getPublishedPosts()`.\n",
-  "created_at": "2026-12-19T07:09:46.026905+00:00"
-}

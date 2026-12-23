@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261219-8b0eda69",
-  "step_id": "verification",
-  "artifact_type": "verification_checklist",
-  "content": "# Verification: hide the placeholder writing\n\n## Checklist\nRam confirmed all items (\"All good\") on 2026-12-19, on the dev server.\n\n- [x] The home page shows only Work and Elsewhere, in light and dark.\n- [x] A post page shows \"not found\".\n- [x] The real build has no writing pages, share images, sitemap entries or feed items, and the feed is still valid.\n- [x] Drafts are hidden everywhere in the test build (tested, and proven against a broken filter).\n- [x] Test content can't reach the real site.\n\n## Decisions needed\n1. **Separate test output and cache:** decided 2026-12-19 (Ram), keep. Recorded in `zyroz/docs/decisions/`.\n",
-  "created_at": "2026-12-19T07:13:22.262810+00:00"
-}

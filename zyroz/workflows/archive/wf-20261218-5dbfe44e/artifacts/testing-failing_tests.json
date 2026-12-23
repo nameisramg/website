@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261218-5dbfe44e",
-  "step_id": "testing",
-  "artifact_type": "failing_tests",
-  "content": "# Failing tests (red)\n\n## Entry points\n`/software/tracekit`, `/software/snapdiff`, `/software/cronlint`, and the Software links on `/`. They're served from the production build and tested in the light, dark and mobile projects.\n\n## Tests (`tests/project.spec.ts`)\n| Test | Requirements |\n|---|---|\n| tracekit header and meta | R3, R4 |\n| github button | R5 |\n| sections | R7, R8, R9 |\n| copy install | R5 |\n| next and all software | R10 |\n| code follows theme | R8 |\n| mobile buttons full width | Design; mobile only |\n| no console errors | \u2014 |\n| last project wraps to the first | R10 |\n| sparse project hides empty parts | R4, R5, R8, R9 |\n| home software links resolve | R1 |\n\n## Command\n`pnpm exec playwright test tests/project.spec.ts --timeout 8000`\n\n## Result\n- 31 failed and 2 skipped. The skips are the mobile-only test in the light and dark projects, by design.\n- The failures come from missing behavior: the routes don't exist yet, so they serve the 404 page.\n  - `toHaveText`, `toHaveAttribute` and `toContainText` fail on missing elements.\n  - \"no console errors\" fails on the 404 resource error.\n  - \"home software links resolve\" fails on the 404 status.\n",
-  "created_at": "2026-12-18T15:51:37.310139+00:00"
-}

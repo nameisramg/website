@@ -1,7 +1,0 @@
-{
-  "workflow_id": "wf-20261221-dc00d00f",
-  "step_id": "verification",
-  "artifact_type": "verification_checklist",
-  "content": "# Verification: manual-only deploys\n\n## Checklist\n- [x] Locally: 147 passed, 0 type errors, and the real build has no missing-folder warnings.\n- [x] The workflow file has only `workflow_dispatch`.\n- [ ] **After Ram merges:**\n  - No workflow run starts on its own (check the Actions tab).\n  - Ram runs Actions \u2192 Deploy \u2192 Run workflow on main. It passes, and https://thenameisramg.in/admin/ returns 200.\n\n## Decisions needed\nNone. Ram chose \"fully manual\" and to fix the folder issue in this PR.\n",
-  "created_at": "2026-12-21T05:01:59.047647+00:00"
-}
