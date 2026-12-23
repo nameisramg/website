@@ -7,7 +7,9 @@ interface Props {
     | "content_copy"
     | "check"
     | "arrow_back"
-    | "arrow_forward";
+    | "arrow_forward"
+    | "play"
+    | "pause";
   size?: number;
   class?: string;
 }
@@ -46,4 +48,6 @@ const { name, size = 20, class: className } = Astro.props;
   {name === "check" && <path d="M5 12.5 10 17.5 19 7" />}
   {name === "arrow_back" && <path d="M19 12H5M11 6l-6 6 6 6" />}
   {name === "arrow_forward" && <path d="M5 12h14M13 6l6 6-6 6" />}
+  {name === "play" && <path d="M7 5v14l12-7Z" />}
+  {name === "pause" && <path d="M8 5v14M16 5v14" />}
 </svg>

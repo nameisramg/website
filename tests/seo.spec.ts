@@ -77,6 +77,8 @@ test("JSON-LD", async ({ page }) => {
   const project = await read("/software/tracekit");
   expect(project["@type"]).toBe("SoftwareSourceCode");
   expect(project.codeRepository).toBe("https://github.com/ramdev/tracekit");
+  // Only a GitHub link is a code repository.
+  expect((await read("/software/snapdiff")).codeRepository).toBeUndefined();
   const post = await read("/writing/idempotent-queues");
   expect(post["@type"]).toBe("BlogPosting");
   expect(post.datePublished).toBe("2026-11-12");

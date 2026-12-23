@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+import Icon from "./Icon.astro";
+
+interface Props {
+  header: NonNullable<CollectionEntry<"projects">["data"]["header"]>;
+}
+
+const { image, video, alt } = Astro.props.header;
+// The image is the video's cover.
+const poster =
+  video && image ? await getImage({ src: image, width: 1280 }) : undefined;
+
+// Tall phone screenshots and recordings are limited in height, in proportion.
+const media =
+  "h-auto max-h-128 w-auto max-w-full rounded border border-outline-variant";
+---
+
+<figure class="flex justify-center">
+  {video ? (
+    <div class="relative" data-header-video>
+      <video
+        src={video}
+        poster={poster?.src}
+        aria-label={alt}
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        class={media}
+      />
+      <button
+        type="button"
+        hidden
+        aria-label="Play video"
+        class="group/play absolute right-gutter-sm bottom-gutter-sm rounded border border-outline-variant bg-surface p-gutter-sm text-on-surface transition-colors duration-120 ease-state-change hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <Icon name="play" size={18} class="group-data-playing/play:hidden" />
+        <Icon
+          name="pause"
+          size={18}
+          class="hidden group-data-playing/play:block"
+        />
+      </button>
+    </div>
+  ) : (
+    image && (
+      <Image
+        src={image}
+        alt={alt}
+        widths={[640, 1280]}
+        sizes="(min-width: 48rem) 42rem, 100vw"
+        loading="eager"
+        class={media}
+      />
+    )
+  )}
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll("[data-header-video]")) {
+    const video = root.querySelector("video")!;
+    const button = root.querySelector("button")!;
+
+    const update = () => {
+      button.toggleAttribute("data-playing", !video.paused);
+      button.setAttribute(
+        "aria-label",
+        video.paused ? "Play video" : "Pause video",
+      );
+    };
+    // The browser may refuse to play (low power mode); the button then stays on Play.
+    const play = () => video.play().catch(update);
+
+    video.addEventListener("play", update);
+    video.addEventListener("pause", update);
+    button.addEventListener("click", () =>
+      video.paused ? play() : video.pause(),
+    );
+    button.hidden = false;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+  }
+</script>

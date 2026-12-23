@@ -106,11 +106,16 @@ collections:
     fields:
       - { name: name, label: Name }
       - { name: description, label: One-line description }
-      - {
-          name: downloads,
-          label: Downloads,
-          hint: 'Display label, e.g. "1.4M"',
-        }
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        picker_utc: true
+        default: "{{now}}"
+      - name: link
+        label: Link
+        required: false
+        hint: GitHub or the live project. Leave empty for no button.
       - {
           name: order,
           label: Order on the home page,
@@ -123,38 +128,35 @@ collections:
         default: true
         hint: Drafts are not published.
       - { name: placeholder, widget: hidden, default: false }
-      - { name: version, label: Version, required: false, hint: "e.g. v2.4.1" }
-      - name: downloadsPeriod
-        label: Downloads period
-        required: false
-        hint: 'Shown after the downloads on the project page, e.g. "/ mo"'
-      - name: stack
-        label: Stack
-        widget: list
-        required: false
-        hint: Comma-separated, e.g. TypeScript, Rust
-      - { name: license, label: License, required: false, hint: "e.g. MIT" }
-      - { name: repo, label: Repository URL, required: false }
-      - { name: install, label: Install command, required: false }
-      - name: usage
-        label: Usage example
-        widget: code
-        required: false
-        default_language: ts
-      - name: highlights
-        label: Design choices
-        widget: list
-        required: false
-        summary: "{{title}}"
-        fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
       - { name: thumbnail, label: Thumbnail, widget: image, required: false }
-      - { name: preview, label: Preview image, widget: image, required: false }
-      - name: previewAlt
-        label: Preview image description
+      - name: header
+        label: Header image or video
+        widget: object
         required: false
-        hint: Required when there is a preview image.
+        collapsed: true
+        hint: Shown between the date and the article.
+        fields:
+          - name: image
+            label: Image
+            widget: image
+            required: false
+            hint: With a video, this is its cover.
+          - name: video
+            label: Video
+            widget: file
+            required: false
+            accept: .mp4,.webm
+            media_folder: /public/videos
+            public_folder: /videos
+            media_libraries:
+              default:
+                config:
+                  max_file_size: 10485760
+                  slugify_filename: true
+            hint: A short MP4 or WebM, up to 10 MB. Plays silently on a loop.
+          - name: alt
+            label: Description
+            hint: What it shows, for people who can't see it.
       - name: seo
         label: SEO
         widget: object
@@ -169,7 +171,7 @@ collections:
               required: false,
             }
           - { name: image, label: Share image, widget: image, required: false }
-      - { name: body, label: Overview, widget: markdown, required: false }
+      - { name: body, label: Article, widget: markdown }
 
   - name: posts
     label: Posts
@@ -197,6 +199,34 @@ collections:
         default: true
         hint: Drafts are not published.
       - { name: placeholder, widget: hidden, default: false }
+      - name: header
+        label: Header image or video
+        widget: object
+        required: false
+        collapsed: true
+        hint: Shown between the date and the article.
+        fields:
+          - name: image
+            label: Image
+            widget: image
+            required: false
+            hint: With a video, this is its cover.
+          - name: video
+            label: Video
+            widget: file
+            required: false
+            accept: .mp4,.webm
+            media_folder: /public/videos
+            public_folder: /videos
+            media_libraries:
+              default:
+                config:
+                  max_file_size: 10485760
+                  slugify_filename: true
+            hint: A short MP4 or WebM, up to 10 MB. Plays silently on a loop.
+          - name: alt
+            label: Description
+            hint: What it shows, for people who can't see it.
       - name: seo
         label: SEO
         widget: object

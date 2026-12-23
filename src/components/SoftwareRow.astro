@@ -7,16 +7,15 @@ interface Props {
   href: string;
   name: string;
   description: string;
-  downloads: string;
   thumbnail?: ImageMetadata;
 }
 
-const { href, name, description, downloads, thumbnail } = Astro.props;
+const { href, name, description, thumbnail } = Astro.props;
 ---
 
 <!--
-  Mobile: thumbnail | name ... downloads, with the description on a second line.
-  Desktop: thumbnail | name | description ... downloads, on one line.
+  Mobile: thumbnail | name, with the description on a second line.
+  Desktop: thumbnail | name | description, on one line.
 -->
 <li class={rowItem}>
   <a
@@ -24,7 +23,7 @@ const { href, name, description, downloads, thumbnail } = Astro.props;
     class:list={[
       rowSurface,
       rowLink,
-      "grid grid-cols-[auto_1fr_auto] items-center gap-x-gutter-md gap-y-gutter-xs md:grid-cols-[auto_auto_1fr_auto] md:items-baseline md:gap-x-gutter-sm",
+      "grid grid-cols-[auto_1fr] items-center gap-x-gutter-md gap-y-gutter-xs md:grid-cols-[auto_auto_1fr] md:items-baseline md:gap-x-gutter-sm",
     ]}
   >
     <span class="col-start-1 row-span-2 row-start-1 self-center md:row-span-1 md:mr-gutter-sm">
@@ -38,11 +37,8 @@ const { href, name, description, downloads, thumbnail } = Astro.props;
     >
       {name}
     </span>
-    <span class="col-span-2 col-start-2 row-start-2 text-body-md text-on-surface-variant md:col-span-1 md:col-start-3 md:row-start-1">
+    <span class="col-start-2 row-start-2 text-body-md text-on-surface-variant md:col-start-3 md:row-start-1">
       {description}
-    </span>
-    <span class="col-start-3 row-start-1 shrink-0 text-right font-mono text-mono-sm text-on-surface-variant tabular-nums md:col-start-4 md:pl-gutter-sm">
-      {downloads}
     </span>
   </a>
 </li>

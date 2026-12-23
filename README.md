@@ -13,7 +13,8 @@ The first version includes:
   - **Software**: projects, each linking to its own page
   - **Writing**: posts with their dates
   - **Elsewhere**: GitHub, X and email
-- **Project pages**: overview, usage, design choices, a GitHub link and the install command.
+- **Project pages**: an article about each project, styled like a blog post, with an optional link.
+- **Header image or video** on project and post pages, optional. Videos play silently on a loop.
 - **Blog post pages**, written in Markdown.
 - **Light and dark themes.**
 - **Sveltia CMS** at `/admin`, for editing content in the browser. Edits are committed to this repo.
@@ -131,6 +132,7 @@ runs on pull requests, so run `pnpm check` and `pnpm test` locally before mergin
 to `main`; it goes live the next time you run the Deploy workflow (see Deploying). New projects and posts start as
 drafts; switch **Draft** off to publish one. Images uploaded for a project or post are stored next
 to it (`src/content/projects/images/`, `src/content/posts/images/`) so the build optimizes them.
+Header videos (MP4 or WebM, up to 10 MB) are stored in `public/videos/` and served as they are.
 Posts made in the CMS are Markdown; MDX posts are written by hand.
 
 ### Signing in
