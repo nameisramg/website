@@ -1,0 +1,42 @@
+# Test-only work history (TEST_FIXTURES=1), so CMS edits can't break the tests.
+- id: saama-em
+  company: Saama Technologies
+  role: "Engineering Manager"
+  start: 2026
+  order: 1
+- id: saama-architect
+  company: Saama Technologies
+  role: "Technical Architect & Lead"
+  start: 2023
+  end: 2026
+  order: 2
+- id: wekan-realm
+  company: Wekan Enterprise Solutions
+  role: "Technical & Solution Architect (MongoDB Realm)"
+  start: 2020
+  end: 2023
+  order: 3
+- id: wekan-core
+  company: Wekan Enterprise Solutions
+  role: "Core Architect & Technical Solutions"
+  start: 2019
+  end: 2020
+  order: 4
+- id: wekan-fullstack
+  company: Wekan Enterprise Solutions
+  role: "Full Stack Developer"
+  start: 2018
+  end: 2019
+  order: 5
+- id: quadkast
+  company: Quadkast Technologies
+  role: "Co-founder & Full Stack Developer"
+  start: 2016
+  end: 2018
+  order: 6
+- id: contus
+  company: Contus Interactive
+  role: "Application Developer"
+  start: 2014
+  end: 2016
+  order: 7

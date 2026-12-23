@@ -1,0 +1,9 @@
+# Test-only site settings (TEST_FIXTURES=1), so CMS edits can't break the tests.
+# Keep a token here: the "no analytics in the test build" test needs one to mean anything.
+site:
+  name: Ram
+  role: Engineering Manager
+  email: hello@thenameisramg.in
+  description: Ram is an engineering manager and architect in Chennai who builds scalable web, mobile and backend systems with TypeScript, React, Node and MongoDB.
+  updated: 2026-12-19
+  analyticsToken: test-token

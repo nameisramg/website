@@ -10,9 +10,13 @@ const seo = ({ image }: SchemaContext) =>
     .partial()
     .optional();
 
+// The Playwright build (TEST_FIXTURES) reads test-only data, so CMS edits to the real
+// files can't break the tests.
+const dataDir = process.env.TEST_FIXTURES ? "tests/fixtures" : "src/data";
+
 // Site settings: one entry, id "site" (the top-level key in site.yaml).
 const site = defineCollection({
-  loader: file("src/data/site.yaml"),
+  loader: file(`${dataDir}/site.yaml`),
   schema: z.object({
     name: z.string(),
     role: z.string(),
@@ -28,7 +32,7 @@ const site = defineCollection({
 });
 
 const work = defineCollection({
-  loader: file("src/data/work.yaml"),
+  loader: file(`${dataDir}/work.yaml`),
   schema: z.object({
     company: z.string(),
     role: z.string(),
@@ -40,12 +44,7 @@ const work = defineCollection({
 });
 
 const links = defineCollection({
-  // The Playwright build reads test-only links (TEST_FIXTURES), as for projects.
-  loader: file(
-    process.env.TEST_FIXTURES
-      ? "tests/fixtures/links.yaml"
-      : "src/data/links.yaml",
-  ),
+  loader: file(`${dataDir}/links.yaml`),
   schema: z.object({
     label: z.string(),
     handle: z.string(),
